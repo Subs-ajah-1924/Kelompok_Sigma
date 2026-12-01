@@ -53,6 +53,29 @@
         <aside class="space-y-5">
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm"><h2 class="font-bold text-on-surface">Anggota ({{ $group->members->count() }})</h2><div class="mt-4 space-y-3">@foreach ($group->members as $member)<div class="flex items-center gap-3"><div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 font-bold text-primary">@if ($member->avatar)<img src="{{ asset('storage/'.$member->avatar) }}" alt="Foto profil {{ $member->name }}" class="h-full w-full object-cover">@else<div class="flex h-full w-full items-center justify-center">{{ strtoupper(substr($member->name, 0, 1)) }}</div>@endif</div><div class="min-w-0"><p class="truncate text-sm font-semibold text-on-surface">{{ $member->name }}</p><p class="text-xs text-on-surface-variant">{{ $member->pivot->role === 'owner' ? 'Ketua' : 'Anggota' }}</p></div></div>@endforeach</div></section>
             <section class="rounded-2xl bg-primary p-5 text-white shadow-sm"><p class="text-xs font-semibold uppercase tracking-wider text-white/70">Progress</p><p class="mt-1 text-3xl font-bold">{{ $total ? round($done / $total * 100) : 0 }}%</p><div class="mt-4 h-2 rounded-full bg-white/20"><div class="h-full rounded-full bg-white" style="width: {{ $total ? round($done / $total * 100) : 0 }}%"></div></div></section>
+            <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+                <h2 class="font-bold text-on-surface">Diskusi</h2>
+                <div class="mt-4 space-y-3">
+                    <div class="h-64 overflow-y-auto space-y-3 pr-2">
+                        @forelse($group->messages as $message)
+                            <div class="flex gap-3 {{ $message->user_id === auth()->id() ? 'flex-row-reverse' : '' }}">
+                                <div class="h-8 w-8 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">{{ strtoupper(substr($message->user->name, 0, 1)) }}</div>
+                                <div class="rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white' : 'bg-surface-container-high' }} p-3 text-sm">
+                                    <p class="font-semibold text-xs">{{ $message->user->name }}</p>
+                                    <p>{{ $message->message }}</p>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-xs text-on-surface-variant text-center">Belum ada diskusi.</p>
+                        @endforelse
+                    </div>
+                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="mt-3 flex gap-2">
+                        @csrf
+                        <input name="message" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border-outline-variant bg-surface-container-low px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
+                        <button class="rounded-xl bg-primary p-2 text-white"><span class="material-symbols-outlined">send</span></button>
+                    </form>
+                </div>
+            </section>
         </aside>
     </div>
 
