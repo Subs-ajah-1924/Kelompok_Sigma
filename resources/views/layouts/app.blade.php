@@ -265,13 +265,13 @@
                 </header>
 
                 @isset($header)
-                    <div class="hidden lg:block h-16"></div>
+                    <div class="hidden h-16 lg:block"></div>
                 @endisset
 
-                <div class="max-w-[1440px] mx-auto p-4 lg:p-8">
+                <div class="mx-auto min-w-0 max-w-[1440px] overflow-x-hidden p-4 pt-20 lg:p-8">
                     <!-- Page header slot -->
                     @isset($header)
-                        <div class="mb-6">
+                        <div class="mb-5 min-w-0 lg:mb-6">
                             {{ $header }}
                         </div>
                     @endisset

@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
                 <a href="{{ route('collaboration.index') }}" class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Kolaborasi</a>
                 <h1 class="truncate text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">{{ $group->name }}</h1>
                 <p class="mt-1 text-sm text-on-surface-variant">{{ $group->description ?: 'Ruang kerja kelompok untuk mengatur tugas bersama.' }}</p>
             </div>
-            <span class="rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+            <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
         </div>
     </x-slot>
 
@@ -17,7 +17,7 @@
 
     <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section class="min-w-0 rounded-2xl bg-surface-container-lowest p-5 shadow-sm sm:p-6">
-            <div class="mb-5 flex items-center justify-between gap-3"><div><h2 class="text-xl font-bold text-on-surface">Tugas kelompok</h2><p class="mt-1 text-sm text-on-surface-variant">{{ $done }} dari {{ $total }} tugas selesai.</p></div><button type="button" onclick="document.getElementById('create-task').showModal()" class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-[18px]">add</span>Tugas</button></div>
+            <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 class="text-xl font-bold text-on-surface">Tugas kelompok</h2><p class="mt-1 text-sm text-on-surface-variant">{{ $done }} dari {{ $total }} tugas selesai.</p></div><button type="button" onclick="document.getElementById('create-task').showModal()" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 sm:w-auto text-sm font-semibold text-white shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-[18px]">add</span>Tugas</button></div>
             <div class="space-y-3">
                 @forelse ($group->tasks as $task)
                     <article class="rounded-xl border border-outline-variant/50 p-4">

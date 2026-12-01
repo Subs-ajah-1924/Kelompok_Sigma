@@ -36,13 +36,13 @@
             </div>
         </div>
         <div class="relative p-4 sm:p-6">
-        <div class="mb-3 grid grid-cols-7 gap-2 rounded-2xl bg-surface-container px-2 py-2 ring-1 ring-primary/15">
+        <div class="mb-3 grid grid-cols-7 gap-1 overflow-hidden rounded-2xl bg-surface-container px-1 py-2 ring-1 ring-primary/15 sm:gap-2 sm:px-2">
 
             @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $d)
                 <div class="text-center font-label-md text-label-md text-outline font-semibold py-2">{{ $d }}</div>
             @endforeach
         </div>
-        <div class="grid grid-cols-7 gap-2">
+        <div class="grid grid-cols-7 gap-1 sm:gap-2">
             @foreach ($days as $day)
                 @php
                     $dateStr = $day->format('Y-m-d');
