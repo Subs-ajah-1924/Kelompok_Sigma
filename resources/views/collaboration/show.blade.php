@@ -9,12 +9,23 @@
             <div class="flex flex-wrap items-center gap-2">
                 <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
                 @if ($group->owner_id === auth()->id())
-                    <form method="POST" action="{{ route('collaboration.destroy', $group) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kelompok ini? Seluruh data tugas dan pesan akan hilang.')">
-                        @csrf @method('DELETE')
-                        <button class="inline-flex h-9 w-9 items-center justify-center rounded-full text-outline-variant transition hover:bg-error-container/20 hover:text-error" title="Hapus Kelompok">
-                            <span class="material-symbols-outlined text-[20px]">delete</span>
-                        </button>
-                    </form>
+                    <button type="button" onclick="document.getElementById('delete-group-dialog').showModal()" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-outline-variant transition hover:bg-error-container/20 hover:text-error" title="Hapus Kelompok">
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+
+                    <dialog id="delete-group-dialog" class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-0 text-on-surface shadow-2xl backdrop:bg-black/40">
+                        <div class="p-6">
+                            <h2 class="text-xl font-bold text-error">Hapus Kelompok</h2>
+                            <p class="mt-3 text-sm text-on-surface-variant">Apakah Anda yakin ingin menghapus kelompok <b>{{ $group->name }}</b>? Seluruh data tugas dan riwayat diskusi akan dihapus secara permanen.</p>
+                            <div class="mt-6 flex justify-end gap-3">
+                                <button type="button" onclick="this.closest('dialog').close()" class="rounded-xl px-4 py-2 text-sm font-semibold hover:bg-surface-container">Batal</button>
+                                <form method="POST" action="{{ route('collaboration.destroy', $group) }}">
+                                    @csrf @method('DELETE')
+                                    <button class="rounded-xl bg-error px-4 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Hapus Sekarang</button>
+                                </form>
+                            </div>
+                        </div>
+                    </dialog>
                 @endif
             </div>
         </div>
