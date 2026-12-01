@@ -107,10 +107,26 @@ class CollaborationController extends Controller
     {
         $this->ensureMember($request, $group);
         abort_unless($group->tasks()->whereKey($task)->exists(), 404);
-        $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['nullable', 'string', 'max:2000'], 'deadline' => ['nullable', 'date'], 'status' => ['required', 'in:todo,in_progress,done'], 'user_id' => ['nullable', 'integer', 'exists:users,id']]);
+
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'deadline' => ['nullable', 'date'],
+            'status' => ['required', 'in:todo,in_progress,done'],
+            'user_id' => ['nullable', 'integer', 'exists:users,id'],
+        ]);
+
         if (isset($data['user_id']) && ! $group->members()->whereKey($data['user_id'])->exists()) {
             return back()->withErrors(['user_id' => 'Penanggung jawab harus merupakan anggota kelompok.']);
         }
+
+        // Only assignee or group owner can change status
+        if ($task->status->value !== $data['status']) {
+            if ($task->user_id !== $request->user()->id && $group->owner_id !== $request->user()->id) {
+                return back()->withErrors(['status' => 'Hanya penanggung jawab atau ketua kelompok yang dapat mengubah status tugas ini.']);
+            }
+        }
+
         $task->update($data);
 
         return back()->with('success', 'Tugas kelompok diperbarui.');
