@@ -56,18 +56,26 @@
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
                 <h2 class="font-bold text-on-surface">Diskusi</h2>
                 <div class="mt-4 space-y-3">
-                    <div class="h-64 overflow-y-auto space-y-3 pr-2">
-                        @forelse($group->messages as $message)
-                            <div class="flex gap-3 {{ $message->user_id === auth()->id() ? 'flex-row-reverse' : '' }}">
-                                <div class="h-8 w-8 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">{{ strtoupper(substr($message->user->name, 0, 1)) }}</div>
-                                <div class="rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white' : 'bg-surface-container-high' }} p-3 text-sm">
-                                    <p class="font-semibold text-xs">{{ $message->user->name }}</p>
-                                    <p>{{ $message->message }}</p>
+                    <div class="h-64 overflow-y-auto space-y-3 pr-2 flex flex-col-reverse" id="chat-container">
+                        <div class="flex flex-col gap-3">
+                            @forelse($group->messages->sortBy('created_at') as $message)
+                                <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'flex-row-reverse' : '' }}">
+                                    <div class="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
+                                        @if ($message->user->avatar)
+                                            <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
+                                        @else
+                                            {{ strtoupper(substr($message->user->name, 0, 1)) }}
+                                        @endif
+                                    </div>
+                                    <div class="max-w-[75%] rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white rounded-br-none' : 'bg-surface-container-high text-on-surface rounded-bl-none' }} p-3 text-sm shadow-sm">
+                                        <p class="font-bold text-[10px] opacity-70">{{ $message->user->name }}</p>
+                                        <p class="leading-snug">{{ $message->message }}</p>
+                                    </div>
                                 </div>
-                            </div>
-                        @empty
-                            <p class="text-xs text-on-surface-variant text-center">Belum ada diskusi.</p>
-                        @endforelse
+                            @empty
+                                <p class="text-xs text-on-surface-variant text-center my-auto">Belum ada pesan.</p>
+                            @endforelse
+                        </div>
                     </div>
                     <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="mt-3 flex gap-2">
                         @csrf
