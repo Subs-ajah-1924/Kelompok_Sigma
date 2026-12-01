@@ -215,7 +215,7 @@
                             </button>
 
                             <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-2xl shadow-xl border border-surface-container-high z-50 p-4 max-h-[380px] overflow-y-auto" style="display:none;">
-                                <h3 class="font-title-lg text-title-lg text-on-surface mb-3">Tugas Baru</h3>
+                                <h3 class="font-title-lg text-title-lg text-on-surface mb-3">Notifikasi</h3>
                                 <div class="flex flex-col gap-2.5">
                                     @php $newTasks = auth()->user()->tasks()->with('course')->where('status', '!=', 'done')->where('is_read', false)->latest()->limit(5)->get(); @endphp
                                     @forelse ($newTasks as $task)
