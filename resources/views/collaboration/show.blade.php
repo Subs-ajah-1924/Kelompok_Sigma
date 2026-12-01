@@ -1,12 +1,22 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
                 <a href="{{ route('collaboration.index') }}" class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Kolaborasi</a>
                 <h1 class="truncate text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">{{ $group->name }}</h1>
                 <p class="mt-1 text-sm text-on-surface-variant">{{ $group->description ?: 'Ruang kerja kelompok untuk mengatur tugas bersama.' }}</p>
             </div>
-            <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+                @if ($group->owner_id === auth()->id())
+                    <form method="POST" action="{{ route('collaboration.destroy', $group) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kelompok ini? Seluruh data tugas dan pesan akan hilang.')">
+                        @csrf @method('DELETE')
+                        <button class="inline-flex h-9 w-9 items-center justify-center rounded-full text-outline-variant transition hover:bg-error-container/20 hover:text-error" title="Hapus Kelompok">
+                            <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                    </form>
+                @endif
+            </div>
         </div>
     </x-slot>
 
