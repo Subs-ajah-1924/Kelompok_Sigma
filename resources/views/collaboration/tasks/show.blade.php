@@ -16,7 +16,7 @@
                 <div class="mt-6 flex flex-wrap gap-6 text-sm"><div><span class="block text-on-surface-variant text-xs">Deadline</span><span class="font-semibold">{{ $task->deadline?->format('d M Y') }}</span></div><div><span class="block text-on-surface-variant text-xs">Ditugaskan ke</span><span class="font-semibold">{{ $task->user?->name }}</span></div></div>
             </div>
             <div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm">
-                <h2 class="font-bold text-lg text-on-surface mb-4">Diskusi</h2>
+                <h2 class="font-bold text-lg text-on-surface mb-4">Komentar</h2>
                 <div class="space-y-4">@foreach ($task->messages as $msg)<div class="flex gap-3"><div class="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-primary/10 font-bold text-primary">@if ($msg->user->avatar)<img src="{{ asset('storage/'.$msg->user->avatar) }}" class="h-full w-full object-cover">@else<div class="flex h-full w-full items-center justify-center text-xs">{{ strtoupper(substr($msg->user->name, 0, 1)) }}</div>@endif</div><div><p class="text-sm font-semibold text-on-surface">{{ $msg->user->name }}</p><p class="text-sm text-on-surface-variant">{{ $msg->message }}</p></div></div>@endforeach</div>
                 <form method="POST" action="{{ route('collaboration.tasks.comments.store', [$group, $task]) }}" class="mt-6 flex gap-2">@csrf<input name="message" required placeholder="Tulis komentar..." class="flex-1 rounded-xl border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm"><button class="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white">Kirim</button></form>
             </div>
