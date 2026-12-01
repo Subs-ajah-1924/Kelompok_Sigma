@@ -131,6 +131,19 @@ class TaskController extends Controller
         return redirect()->route('tasks.show', $task)->with('success', 'Tugas berhasil diperbarui.');
     }
 
+    public function search(Request $request): JsonResponse
+    {
+        $query = auth()->user()->tasks()->with('course');
+        if ($request->filled('q')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%'.$request->q.'%')
+                    ->orWhere('description', 'like', '%'.$request->q.'%');
+            });
+        }
+
+        return response()->json($query->latest()->limit(5)->get(['id', 'title']));
+    }
+
     public function destroy(Task $task): RedirectResponse
     {
         $this->authorize('delete', $task);

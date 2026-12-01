@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('tasks', TaskController::class);
+    Route::get('/tasks/search', [TaskController::class, 'search'])->name('tasks.search');
     Route::patch('tasks/{task}/status', [TaskController::class, 'updateStatus'])
         ->name('tasks.status');
     Route::post('tasks/{task}/read', TaskReadController::class)->name('tasks.markAsRead');
