@@ -223,7 +223,7 @@
                                             @csrf
                                             <button type="submit" class="w-full text-left block p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
                                                 <p class="font-body-sm text-body-sm text-on-surface leading-snug">
-                                                    <span class="font-bold text-primary">Ada Tugas Baru!</span><br>
+                                                    <span class="font-bold text-primary">Ada Notifikasi Baru!</span><br>
                                                     Cek Sekarang: {{ $task->title }}
                                                     @if($task->course && $task->course->name)
                                                         <span class="block text-xs text-outline font-medium mt-0.5">Mata Kuliah: {{ $task->course->name }}</span>
