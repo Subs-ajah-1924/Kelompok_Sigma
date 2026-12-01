@@ -128,7 +128,7 @@ class TaskController extends Controller
 
         $task->update($data);
 
-        return redirect()->route('tasks.index')->with('success', 'Tugas berhasil diperbarui.');
+        return redirect()->route('tasks.show', $task)->with('success', 'Tugas berhasil diperbarui.');
     }
 
     public function search(Request $request): JsonResponse
