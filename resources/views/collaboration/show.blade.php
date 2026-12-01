@@ -1,0 +1,39 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="min-w-0">
+                <a href="{{ route('collaboration.index') }}" class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Kolaborasi</a>
+                <h1 class="truncate text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">{{ $group->name }}</h1>
+                <p class="mt-1 text-sm text-on-surface-variant">{{ $group->description ?: 'Ruang kerja kelompok untuk mengatur tugas bersama.' }}</p>
+            </div>
+            <span class="rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+        </div>
+    </x-slot>
+
+    @php
+        $done = $group->tasks->where('status', \App\TaskStatus::Done)->count();
+        $total = $group->tasks->count();
+    @endphp
+
+    <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <section class="min-w-0 rounded-2xl bg-surface-container-lowest p-5 shadow-sm sm:p-6">
+            <div class="mb-5 flex items-center justify-between gap-3"><div><h2 class="text-xl font-bold text-on-surface">Tugas kelompok</h2><p class="mt-1 text-sm text-on-surface-variant">{{ $done }} dari {{ $total }} tugas selesai.</p></div><button type="button" onclick="document.getElementById('create-task').showModal()" class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-[18px]">add</span>Tugas</button></div>
+            <div class="space-y-3">
+                @forelse ($group->tasks as $task)
+                    <article class="rounded-xl border border-outline-variant/50 p-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><h3 class="font-bold text-on-surface">{{ $task->title }}</h3><p class="mt-1 text-sm text-on-surface-variant">{{ $task->description ?: 'Belum ada deskripsi tugas.' }}</p></div><span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $task->status === \App\TaskStatus::Done ? 'bg-emerald-100 text-emerald-700' : ($task->status === \App\TaskStatus::InProgress ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700') }}">{{ $task->status->label() }}</span></div>
+                        <div class="mt-3 flex flex-wrap gap-4 border-t border-outline-variant/30 pt-3 text-xs text-on-surface-variant"><span>{{ $task->user?->name ?? 'Belum ditugaskan' }}</span><span>{{ $task->deadline?->format('d M Y') ?: 'Tanpa deadline' }}</span></div>
+                    </article>
+                @empty
+                    <div class="rounded-xl border border-dashed border-outline-variant px-6 py-12 text-center"><span class="material-symbols-outlined text-4xl text-primary">task_alt</span><p class="mt-2 font-semibold text-on-surface">Belum ada tugas</p><p class="mt-1 text-sm text-on-surface-variant">Tambahkan tugas pertama untuk kelompok ini.</p></div>
+                @endforelse
+            </div>
+        </section>
+        <aside class="space-y-5">
+            <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm"><h2 class="font-bold text-on-surface">Anggota ({{ $group->members->count() }})</h2><div class="mt-4 space-y-3">@foreach ($group->members as $member)<div class="flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">{{ strtoupper(substr($member->name, 0, 1)) }}</div><div class="min-w-0"><p class="truncate text-sm font-semibold text-on-surface">{{ $member->name }}</p><p class="text-xs text-on-surface-variant">{{ $member->pivot->role === 'owner' ? 'Ketua' : 'Anggota' }}</p></div></div>@endforeach</div></section>
+            <section class="rounded-2xl bg-primary p-5 text-white shadow-sm"><p class="text-xs font-semibold uppercase tracking-wider text-white/70">Progress</p><p class="mt-1 text-3xl font-bold">{{ $total ? round($done / $total * 100) : 0 }}%</p><div class="mt-4 h-2 rounded-full bg-white/20"><div class="h-full rounded-full bg-white" style="width: {{ $total ? round($done / $total * 100) : 0 }}%"></div></div></section>
+        </aside>
+    </div>
+
+    <dialog id="create-task" class="w-full max-w-lg rounded-2xl bg-surface-container-lowest p-0 text-on-surface shadow-xl backdrop:bg-black/40"><form method="POST" action="{{ route('collaboration.tasks.store', $group) }}" class="p-6">@csrf<h2 class="text-xl font-bold">Tambah tugas kelompok</h2><div class="mt-5 grid gap-4"><input name="title" required placeholder="Judul tugas" class="rounded-xl border-outline-variant bg-surface-container-low px-4 py-3"><textarea name="description" placeholder="Deskripsi tugas" class="rounded-xl border-outline-variant bg-surface-container-low px-4 py-3"></textarea><input name="deadline" type="date" class="rounded-xl border-outline-variant bg-surface-container-low px-4 py-3"><select name="assignee_id" class="rounded-xl border-outline-variant bg-surface-container-low px-4 py-3"><option value="">Tetapkan ke saya</option>@foreach ($group->members as $member)<option value="{{ $member->id }}">{{ $member->name }}</option>@endforeach</select></div><div class="mt-6 flex justify-end gap-2"><button type="button" onclick="this.closest('dialog').close()" class="rounded-xl px-4 py-2 text-sm">Batal</button><button class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">Simpan</button></div></form></dialog>
+</x-app-layout>
