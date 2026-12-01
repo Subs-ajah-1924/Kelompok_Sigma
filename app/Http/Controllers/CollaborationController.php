@@ -130,8 +130,27 @@ class CollaborationController extends Controller
         abort_unless($group->members()->whereKey($request->user()->id)->exists(), 403);
     }
 
-    private function ensureOwner(Request $request, Group $group): void
+    public function ensureOwner(Request $request, Group $group): void
     {
         abort_unless($group->owner_id === $request->user()->id, 403);
+    }
+
+    public function showTask(Request $request, Group $group, Task $task): View
+    {
+        $this->ensureMember($request, $group);
+        abort_unless($group->tasks()->whereKey($task)->exists(), 404);
+        $task->load(['user', 'messages.user']);
+
+        return view('collaboration.tasks.show', compact('group', 'task'));
+    }
+
+    public function storeComment(Request $request, Group $group, Task $task): RedirectResponse
+    {
+        $this->ensureMember($request, $group);
+        abort_unless($group->tasks()->whereKey($task)->exists(), 404);
+        $data = $request->validate(['message' => ['required', 'string', 'max:2000']]);
+        $task->messages()->create(['group_id' => $group->id, 'user_id' => $request->user()->id, 'message' => $data['message']]);
+
+        return back()->with('success', 'Komentar ditambahkan.');
     }
 }

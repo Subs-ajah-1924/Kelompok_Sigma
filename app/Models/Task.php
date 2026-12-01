@@ -50,6 +50,11 @@ class Task extends Model
         return $this->belongsTo(Course::class)->withDefault();
     }
 
+    public function messages()
+    {
+        return $this->hasMany(GroupMessage::class);
+    }
+
     // Query Scopes
     public function scopeOwnedBy(Builder $query, User $user): Builder
     {
