@@ -1,63 +1,52 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <div class="mb-8">
+        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-600">Mulai bersama TasKuy</p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Buat Akun Baru</h1>
+        <p class="mt-3 max-w-md text-sm leading-6 text-slate-500">Daftar untuk mengelola tugas, catatan, dan aktivitas kuliahmu dalam satu tempat.</p>
+    </div>
+
+    <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
 
-        <!-- Name -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-label for="name" value="Nama Lengkap" class="mb-2 text-sm font-semibold text-slate-700" />
+            <x-text-input id="name" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" placeholder="Masukkan nama lengkap" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+        <div>
+            <x-input-label for="email" value="Email" class="mb-2 text-sm font-semibold text-slate-700" />
+            <x-text-input id="email" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="nama@email.com" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <div class="relative mt-1">
-                <x-text-input id="password" class="block w-full pr-10"
-                                type="password"
-                                name="password"
-                                required autocomplete="new-password" />
-                <button type="button" onclick="togglePassword('password', 'eye-icon-pass')" class="absolute inset-y-0 right-0 flex w-10 items-center justify-center p-0 text-gray-500 hover:text-gray-700">
+        <div>
+            <x-input-label for="password" value="Password" class="mb-2 text-sm font-semibold text-slate-700" />
+            <div class="relative">
+                <x-text-input id="password" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 pr-12 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="password" name="password" required autocomplete="new-password" placeholder="Buat password" />
+                <button type="button" onclick="togglePassword('password', 'eye-icon-pass')" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-cyan-600" aria-label="Tampilkan password">
                     <span id="eye-icon-pass" class="material-symbols-outlined text-[20px]">visibility</span>
                 </button>
             </div>
-
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <div class="relative mt-1">
-                <x-text-input id="password_confirmation" class="block w-full pr-10"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-                <button type="button" onclick="togglePassword('password_confirmation', 'eye-icon-pass-conf')" class="absolute inset-y-0 right-0 flex w-10 items-center justify-center p-0 text-gray-500 hover:text-gray-700">
+        <div>
+            <x-input-label for="password_confirmation" value="Konfirmasi Password" class="mb-2 text-sm font-semibold text-slate-700" />
+            <div class="relative">
+                <x-text-input id="password_confirmation" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 pr-12 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Ulangi password" />
+                <button type="button" onclick="togglePassword('password_confirmation', 'eye-icon-pass-conf')" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-cyan-600" aria-label="Tampilkan password">
                     <span id="eye-icon-pass-conf" class="material-symbols-outlined text-[20px]">visibility</span>
                 </button>
             </div>
-
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="text-sm font-semibold text-cyan-600 hover:text-cyan-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
+        <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-cyan-500 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2">
+            Daftar
+            <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+        </button>
     </form>
+
+    <p class="mt-7 text-center text-sm text-slate-500">Sudah punya akun? <a href="{{ route('login') }}" class="font-bold text-cyan-600 hover:text-cyan-700">Masuk sekarang.</a></p>
 </x-guest-layout>
