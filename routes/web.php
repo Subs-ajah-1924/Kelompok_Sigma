@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/collaboration/{group}/members/{user}', [CollaborationController::class, 'removeMember'])->name('collaboration.members.destroy');
     Route::post('/collaboration/{group}/tasks', [CollaborationController::class, 'storeTask'])->name('collaboration.tasks.store');
     Route::get('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'showTask'])->name('collaboration.tasks.show');
-    Route::post('/collaboration/{group}/tasks/{task}/comments', [CollaborationController::class, 'storeComment'])->name('collaboration.tasks.comments.store');
+    Route::post('/collaboration/{group}/messages', [CollaborationController::class, 'storeMessage'])->name('collaboration.messages.store');
     Route::patch('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'updateTask'])->name('collaboration.tasks.update');
     Route::delete('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'destroyTask'])->name('collaboration.tasks.destroy');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
