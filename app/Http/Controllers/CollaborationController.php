@@ -95,9 +95,9 @@ class CollaborationController extends Controller
     public function storeTask(Request $request, Group $group): RedirectResponse
     {
         $this->ensureMember($request, $group);
-        $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['nullable', 'string', 'max:2000'], 'deadline' => ['nullable', 'date'], 'assignee_id' => ['nullable', 'integer', 'exists:users,id']]);
+        $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['nullable', 'string', 'max:2000'], 'deadline' => ['required', 'date'], 'assignee_id' => ['nullable', 'integer', 'exists:users,id']]);
         $assignee = $group->members()->whereKey($data['assignee_id'] ?? $request->user()->id)->exists() ? ($data['assignee_id'] ?? $request->user()->id) : $request->user()->id;
-        $task = Task::create(['user_id' => $assignee, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'deadline' => $data['deadline'] ?? null, 'status' => TaskStatus::Todo]);
+        $task = Task::create(['user_id' => $assignee, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'deadline' => $data['deadline'], 'difficulty' => 'sedang', 'status' => TaskStatus::Todo]);
         $group->tasks()->attach($task);
 
         return back()->with('success', 'Tugas kelompok dibuat.');
