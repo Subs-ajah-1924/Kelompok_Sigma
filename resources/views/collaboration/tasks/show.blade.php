@@ -24,15 +24,21 @@
         <aside class="space-y-5">
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
                 <h2 class="font-bold text-on-surface">Status</h2>
-                <form method="POST" action="{{ route('collaboration.tasks.update', [$group, $task]) }}" class="mt-4 flex flex-col gap-3">@csrf @method('PATCH')
-                    <input type="hidden" name="title" value="{{ $task->title }}">
-                    <select name="status" class="w-full rounded-xl border-outline-variant bg-surface-container-low px-4 py-3 text-sm">
-                        @foreach (['todo' => 'To Do', 'in_progress' => 'In Progress', 'done' => 'Done'] as $val => $label)
-                            <option value="{{ $val }}" @selected($task->status->value === $val)>{{ $label }}</option>
-                        @endforeach
-                    </select>
-                    <button class="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-white">Simpan Perubahan</button>
-                </form>
+                @if ($task->user_id === auth()->id() || $group->owner_id === auth()->id())
+                    <form method="POST" action="{{ route('collaboration.tasks.update', [$group, $task]) }}" class="mt-4 flex flex-col gap-3">@csrf @method('PATCH')
+                        <input type="hidden" name="title" value="{{ $task->title }}">
+                        <select name="status" class="w-full rounded-xl border-outline-variant bg-surface-container-low px-4 py-3 text-sm">
+                            @foreach (['todo' => 'To Do', 'in_progress' => 'In Progress', 'done' => 'Done'] as $val => $label)
+                                <option value="{{ $val }}" @selected($task->status->value === $val)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <button class="w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-white">Simpan Perubahan</button>
+                    </form>
+                @else
+                    <div class="mt-4 rounded-xl bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant italic">
+                        Status hanya bisa diubah oleh {{ $task->user->name ?? 'penanggung jawab' }} atau ketua.
+                    </div>
+                @endif
             </section>
         </aside>
     </div>
