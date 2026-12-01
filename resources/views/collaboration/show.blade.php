@@ -1,12 +1,33 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
                 <a href="{{ route('collaboration.index') }}" class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]">arrow_back</span>Kolaborasi</a>
                 <h1 class="truncate text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">{{ $group->name }}</h1>
                 <p class="mt-1 text-sm text-on-surface-variant">{{ $group->description ?: 'Ruang kerja kelompok untuk mengatur tugas bersama.' }}</p>
             </div>
-            <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
+                @if ($group->owner_id === auth()->id())
+                    <button type="button" onclick="document.getElementById('delete-group-dialog').showModal()" class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-error/10 text-error transition hover:bg-error hover:text-white" title="Hapus Kelompok">
+                        <span class="material-symbols-outlined text-[22px]">delete</span>
+                    </button>
+
+                    <dialog id="delete-group-dialog" class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-0 text-on-surface shadow-2xl backdrop:bg-black/40">
+                        <div class="p-6">
+                            <h2 class="text-xl font-bold text-error">Hapus Kelompok</h2>
+                            <p class="mt-3 text-sm text-on-surface-variant">Apakah Anda yakin ingin menghapus kelompok <b>{{ $group->name }}</b>? Seluruh data tugas dan riwayat diskusi akan dihapus secara permanen.</p>
+                            <div class="mt-6 flex justify-end gap-3">
+                                <button type="button" onclick="this.closest('dialog').close()" class="rounded-xl px-4 py-2 text-sm font-semibold hover:bg-surface-container">Batal</button>
+                                <form method="POST" action="{{ route('collaboration.destroy', $group) }}">
+                                    @csrf @method('DELETE')
+                                    <button class="rounded-xl bg-error px-4 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Hapus Sekarang</button>
+                                </form>
+                            </div>
+                        </div>
+                    </dialog>
+                @endif
+            </div>
         </div>
     </x-slot>
 
