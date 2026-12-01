@@ -132,7 +132,6 @@
                         </button>
                     </div>
 
-
                     <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-outline-variant dark:text-slate-400 hover:bg-surface-container-highest/10 dark:hover:bg-slate-800/60 hover:text-inverse-on-surface dark:hover:text-slate-100 transition-all">
                         <span class="material-symbols-outlined text-[20px]">person</span>
                         <span>Profil</span>
@@ -223,7 +222,7 @@
                                             @csrf
                                             <button type="submit" class="w-full text-left block p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
                                                 <p class="font-body-sm text-body-sm text-on-surface leading-snug">
-                                                    <span class="font-bold text-primary">Ada Notifikasi Baru!</span><br>
+                                                    <span class="font-bold text-primary">Ada Tugas Baru!</span><br>
                                                     Cek Sekarang: {{ $task->title }}
                                                     @if($task->course && $task->course->name)
                                                         <span class="block text-xs text-outline font-medium mt-0.5">Mata Kuliah: {{ $task->course->name }}</span>
