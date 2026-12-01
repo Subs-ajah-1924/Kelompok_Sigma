@@ -60,14 +60,14 @@
                         <div class="flex flex-col gap-3">
                             @forelse($group->messages->sortBy('created_at') as $message)
                                 <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'flex-row-reverse' : '' }}">
-                                    <div class="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
+                                    <div class="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm order-2">
                                         @if ($message->user->avatar)
                                             <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
                                         @else
                                             {{ strtoupper(substr($message->user->name, 0, 1)) }}
                                         @endif
                                     </div>
-                                    <div class="max-w-[75%] rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white rounded-br-none' : 'bg-surface-container-high text-on-surface rounded-bl-none' }} p-3 text-sm shadow-sm">
+                                    <div class="max-w-[75%] rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white rounded-br-none order-1' : 'bg-surface-container-high text-on-surface rounded-bl-none order-1' }} p-3 text-sm shadow-sm">
                                         <p class="font-bold text-[10px] opacity-70">{{ $message->user->name }}</p>
                                         <p class="leading-snug">{{ $message->message }}</p>
                                     </div>
