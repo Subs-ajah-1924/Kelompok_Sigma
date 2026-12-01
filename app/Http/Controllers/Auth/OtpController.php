@@ -4,28 +4,28 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon;
 
 class OtpController extends Controller
 {
     public function showVerify(Request $request)
     {
-        if (!$request->session()->has('otp_user_id')) {
+        if (! $request->session()->has('otp_user_id')) {
             return redirect()->route('register');
         }
+
         return view('auth.verify-otp');
     }
 
     public function verify(Request $request)
     {
         $request->validate(['otp' => 'required|string|size:6']);
-        
+
         $user = User::find($request->session()->get('otp_user_id'));
 
-        if (!$user || $user->otp_code !== $request->otp || Carbon::now()->greaterThan($user->otp_expires_at)) {
+        if (! $user || $user->otp_code !== $request->otp || Carbon::now()->greaterThan($user->otp_expires_at)) {
             return back()->withErrors(['otp' => 'Kode OTP tidak valid atau sudah kedaluwarsa.']);
         }
 
@@ -44,9 +44,12 @@ class OtpController extends Controller
     public function resend(Request $request)
     {
         $user = User::find($request->session()->get('otp_user_id'));
-        if (!$user) return redirect()->route('register');
+        if (! $user) {
+            return redirect()->route('register');
+        }
 
         $this->sendOtp($user);
+
         return back()->with('success', 'OTP baru telah dikirim.');
     }
 
