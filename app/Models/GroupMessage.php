@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GroupMessage extends Model
 {
-    protected $fillable = ['group_id', 'user_id', 'message'];
+    protected $fillable = ['group_id', 'user_id', 'task_id', 'message'];
+
+    public function task(): BelongsTo
+    {
+        return $this->belongsTo(Task::class);
+    }
 
     public function group(): BelongsTo
     {

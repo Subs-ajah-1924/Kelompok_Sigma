@@ -20,10 +20,10 @@
             <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 class="text-xl font-bold text-on-surface">Tugas kelompok</h2><p class="mt-1 text-sm text-on-surface-variant">{{ $done }} dari {{ $total }} tugas selesai.</p></div><button type="button" onclick="document.getElementById('create-task').showModal()" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 sm:w-auto text-sm font-semibold text-white shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-[18px]">add</span>Tugas</button></div>
             <div class="space-y-3">
                 @forelse ($group->tasks as $task)
-                    <article class="rounded-xl border border-outline-variant/50 p-4">
+                    <a href="{{ route('collaboration.tasks.show', [$group, $task]) }}" class="block rounded-xl border border-outline-variant/50 p-4 transition hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary/20">
                         <div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><h3 class="font-bold text-on-surface">{{ $task->title }}</h3><p class="mt-1 text-sm text-on-surface-variant">{{ $task->description ?: 'Belum ada deskripsi tugas.' }}</p></div><span class="rounded-full px-2.5 py-1 text-xs font-bold {{ $task->status === \App\TaskStatus::Done ? 'bg-emerald-100 text-emerald-700' : ($task->status === \App\TaskStatus::InProgress ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700') }}">{{ $task->status->label() }}</span></div>
                         <div class="mt-3 flex flex-wrap gap-4 border-t border-outline-variant/30 pt-3 text-xs text-on-surface-variant"><span>{{ $task->user?->name ?? 'Belum ditugaskan' }}</span><span>{{ $task->deadline?->format('d M Y') ?: 'Tanpa deadline' }}</span></div>
-                    </article>
+                    </a>
                 @empty
                     <div class="rounded-xl border border-dashed border-outline-variant px-6 py-12 text-center"><span class="material-symbols-outlined text-4xl text-primary">task_alt</span><p class="mt-2 font-semibold text-on-surface">Belum ada tugas</p><p class="mt-1 text-sm text-on-surface-variant">Tambahkan tugas pertama untuk kelompok ini.</p></div>
                 @endforelse
