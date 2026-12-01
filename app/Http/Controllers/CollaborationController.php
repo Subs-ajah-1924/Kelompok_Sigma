@@ -17,9 +17,11 @@ class CollaborationController extends Controller
     {
         $groups = $request->user()->groups()->with(['members', 'tasks.user'])->latest()->get();
         $allTasks = $groups->flatMap->tasks;
+        $courses = $request->user()->courses()->orderBy('name')->get();
 
         return view('collaboration.index', [
             'groups' => $groups,
+            'courses' => $courses,
             'allTasks' => $allTasks,
             'todoTasks' => $allTasks->where('status', TaskStatus::Todo),
             'progressTasks' => $allTasks->where('status', TaskStatus::InProgress),
