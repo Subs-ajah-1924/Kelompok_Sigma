@@ -273,4 +273,25 @@ class TaskTest extends TestCase
         $response->assertOk();
         $response->assertSee('MK Test');
     }
+
+    public function test_search_query_with_xss_payload_is_safely_json_encoded(): void
+    {
+        $user = User::factory()->create();
+        $payload = "'+alert(1)+'";
+
+        $response = $this->actingAs($user)->get(route('tasks.index', ['q' => $payload]));
+
+        $response->assertOk();
+        $response->assertDontSee("query: ''+alert(1)+''", false);
+    }
+
+    public function test_search_query_with_apostrophe_works_correctly(): void
+    {
+        $user = User::factory()->create();
+        $payload = "don't";
+
+        $response = $this->actingAs($user)->get(route('tasks.index', ['q' => $payload]));
+
+        $response->assertOk();
+    }
 }
