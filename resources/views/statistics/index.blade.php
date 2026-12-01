@@ -112,7 +112,7 @@
                     <p class="font-body-sm text-body-sm text-on-surface-variant">Jumlah tugas yang diselesaikan setiap minggu</p>
                 </div>
 
-                <div class="flex items-end gap-3 h-52 pt-6 px-3 overflow-x-auto pb-4">
+                <div class="flex items-end gap-2 overflow-x-auto px-2 pb-4 pt-6 sm:gap-3 sm:px-3" style="min-height: 13rem;">
                     @php
                         $maxWeekly = max(array_merge([1], array_column($weeklyProductivity, 'count')));
                     @endphp

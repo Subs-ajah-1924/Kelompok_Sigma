@@ -8,7 +8,7 @@
         </div>
     </x-slot>
 
-    <div id="kanban-board" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div id="kanban-board" class="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
         @foreach (['todo' => 'To Do', 'in_progress' => 'In Progress', 'done' => 'Done'] as $status => $label)
             <section class="rounded-2xl bg-surface-container-low p-4 border border-surface-container-high flex flex-col gap-3" aria-labelledby="kanban-{{ $status }}">
                 <div class="flex items-center justify-between px-1">

@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Student Workspace</p>
-                <h1 class="mt-1 text-3xl font-bold tracking-tight text-on-surface">Kolaborasi</h1>
+                <h1 class="mt-1 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">Kolaborasi</h1>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="document.getElementById('join-group').showModal()" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-sm font-semibold text-on-surface transition hover:bg-surface-container"><span class="material-symbols-outlined text-[19px]">group_add</span>Gabung</button>
-                <button type="button" onclick="document.getElementById('create-group').showModal()" class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"><span class="material-symbols-outlined text-[19px]">add</span>Buat Kelompok</button>
+            <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+                <button type="button" onclick="document.getElementById('join-group').showModal()" class="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2.5 text-center sm:gap-2 sm:px-4 text-sm font-semibold text-on-surface transition hover:bg-surface-container"><span class="material-symbols-outlined text-[19px]">group_add</span>Gabung</button>
+                <button type="button" onclick="document.getElementById('create-group').showModal()" class="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-2.5 text-center sm:gap-2 sm:px-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"><span class="material-symbols-outlined text-[19px]">add</span>Buat Kelompok</button>
             </div>
         </div>
     </x-slot>
@@ -41,7 +41,7 @@
                                     <div class="flex items-start justify-between gap-2"><span class="rounded-full px-2.5 py-1 text-[11px] font-bold {{ $badge }}">{{ $group?->name ?? 'Kelompok' }}</span><span class="material-symbols-outlined text-[19px] text-outline">more_horiz</span></div>
                                     <h4 class="mt-3 font-bold text-on-surface">{{ $task->title }}</h4>
                                     <p class="mt-1 line-clamp-2 text-xs leading-5 text-on-surface-variant">{{ $task->description ?: 'Belum ada deskripsi tugas.' }}</p>
-                                    <div class="mt-4 flex items-center justify-between border-t border-outline-variant/30 pt-3 text-[11px] text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">calendar_today</span>{{ $task->deadline?->format('d M Y') }}</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">person</span>{{ $task->user?->name ?? 'Anggota' }}</span></div>
+                                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/30 pt-3 text-[11px] text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">calendar_today</span>{{ $task->deadline?->format('d M Y') }}</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">person</span>{{ $task->user?->name ?? 'Anggota' }}</span></div>
                                 </article>
                             @empty
                                 <div class="rounded-xl border border-dashed border-outline-variant p-6 text-center text-xs text-on-surface-variant">Belum ada tugas</div>
