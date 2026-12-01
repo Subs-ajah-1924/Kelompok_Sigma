@@ -154,8 +154,8 @@
             </div>
 
             <!-- Mobile drawer -->
-            <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" class="lg:hidden fixed inset-0 bg-black/40 z-40" style="display:none;"></div>
-            <aside x-show="sidebarOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="lg:hidden fixed inset-y-0 left-0 z-50 w-[240px] bg-inverse-surface dark:bg-[#0a0c16] text-inverse-on-surface dark:text-slate-200 flex flex-col px-4 py-5 overflow-y-auto" style="display:none;">
+            <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" class="lg:hidden fixed inset-0 bg-black/40 z-[999] backdrop-blur-sm" style="display:none;"></div>
+            <aside x-show="sidebarOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="lg:hidden fixed inset-y-0 left-0 z-[1000] w-[240px] bg-inverse-surface dark:bg-[#0a0c16] text-inverse-on-surface dark:text-slate-200 flex flex-col px-4 py-5 overflow-y-auto" style="display:none;">
                 <div class="flex items-center justify-between mb-4">
                     <span class="font-headline-sm text-headline-sm font-bold">TasKuy</span>
                     <button @click="sidebarOpen = false" class="p-1 text-outline-variant">
