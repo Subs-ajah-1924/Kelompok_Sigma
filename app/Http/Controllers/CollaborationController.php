@@ -160,15 +160,13 @@ class CollaborationController extends Controller
         return view('collaboration.tasks.show', compact('group', 'task'));
     }
 
-    public function storeMessage(Request $request, Group $group): RedirectResponse
+    public function storeComment(Request $request, Group $group, Task $task): RedirectResponse
     {
         $this->ensureMember($request, $group);
+        abort_unless($group->tasks()->whereKey($task)->exists(), 404);
         $data = $request->validate(['message' => ['required', 'string', 'max:2000']]);
-        $group->messages()->create([
-            'user_id' => $request->user()->id,
-            'message' => $data['message'],
-        ]);
+        $task->messages()->create(['group_id' => $group->id, 'user_id' => $request->user()->id, 'message' => $data['message']]);
 
-        return back()->with('success', 'Pesan dikirim.');
+        return back()->with('success', 'Komentar ditambahkan.');
     }
 }
