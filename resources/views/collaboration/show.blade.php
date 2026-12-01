@@ -9,8 +9,8 @@
             <div class="flex flex-wrap items-center gap-2">
                 <span class="w-fit max-w-full rounded-full bg-primary/10 px-3 py-2 text-xs font-bold text-primary">Kode: {{ $group->invite_code }}</span>
                 @if ($group->owner_id === auth()->id())
-                    <button type="button" onclick="document.getElementById('delete-group-dialog').showModal()" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-outline-variant transition hover:bg-error-container/20 hover:text-error" title="Hapus Kelompok">
-                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    <button type="button" onclick="document.getElementById('delete-group-dialog').showModal()" class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-error/10 text-error transition hover:bg-error hover:text-white" title="Hapus Kelompok">
+                        <span class="material-symbols-outlined text-[22px]">delete</span>
                     </button>
 
                     <dialog id="delete-group-dialog" class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-0 text-on-surface shadow-2xl backdrop:bg-black/40">
