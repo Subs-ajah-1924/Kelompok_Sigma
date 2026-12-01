@@ -20,6 +20,15 @@ html.dark {
   flex-shrink: 0;
 }
 
+select {
+  color-scheme: light;
+}
+
+.dark select,
+.dark select option {
+  color-scheme: dark;
+}
+
 :root {
   --color-surface: 250 248 255;
   --color-surface-dim: 210 217 244;

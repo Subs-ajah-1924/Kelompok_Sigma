@@ -20,13 +20,13 @@
                         <article class="kanban-card rounded-xl bg-surface-container-lowest p-4 border border-surface-container-high shadow-xs flex flex-col gap-2 hover:border-primary-container transition-colors" data-task-id="{{ $task->id }}">
                             <a href="{{ route('tasks.show', $task) }}" class="font-title-md text-title-md text-on-surface font-medium">{{ $task->title }}</a>
                             <div class="flex items-center justify-between">
-                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>{{ $task->course->name ?? 'Tanpa MK' }}</span>
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>{{ $task->course->name ?? 'Tanpa MK' }}</span>
                                 <span class="font-label-sm text-label-sm text-on-surface-variant">{{ $task->deadline->format('d M') }}</span>
                             </div>
                             <form method="POST" action="{{ route('tasks.status', $task) }}" class="flex items-center gap-2 pt-1">
                                 @csrf @method('PATCH')
                                 <label class="sr-only" for="status-{{ $task->id }}">Ubah status {{ $task->title }}</label>
-                                <select id="status-{{ $task->id }}" name="status" class="min-w-0 flex-1 rounded-lg border-surface-container-high text-xs" aria-label="Status {{ $task->title }}">
+                                <select id="status-{{ $task->id }}" name="status" class="min-w-0 flex-1 rounded-lg bg-surface-container text-on-surface border border-surface-container-high focus:border-primary-container focus:ring-primary-container text-xs" aria-label="Status {{ $task->title }}">
                                     @foreach (['todo' => 'To Do', 'in_progress' => 'In Progress', 'done' => 'Done'] as $option => $optionLabel)
                                         <option value="{{ $option }}" @selected($task->status->value === $option)>{{ $optionLabel }}</option>
                                     @endforeach
