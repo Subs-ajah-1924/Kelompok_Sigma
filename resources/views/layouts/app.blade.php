@@ -86,6 +86,7 @@
                                 ['route' => 'kanban.index', 'label' => 'Kanban', 'icon' => 'view_kanban'],
                                 ['route' => 'calendar.index', 'label' => 'Kalender', 'icon' => 'calendar_month'],
                                 ['route' => 'courses.index', 'label' => 'Mata Kuliah', 'icon' => 'auto_stories'],
+                                 ['route' => 'collaboration.index', 'label' => 'Kolaborasi', 'icon' => 'groups'],
                             ];
                         @endphp
                         @foreach ($navItems as $item)

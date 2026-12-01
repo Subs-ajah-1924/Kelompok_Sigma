@@ -16,7 +16,16 @@ class Group extends Model
         'owner_id',
         'name',
         'description',
+        'course_name',
+        'project_name',
+        'deadline',
+        'invite_code',
     ];
+
+    protected function casts(): array
+    {
+        return ['deadline' => 'date'];
+    }
 
     public function owner(): BelongsTo
     {
@@ -34,5 +43,15 @@ class Group extends Model
     {
         return $this->belongsToMany(Task::class, 'group_task')
             ->withTimestamps();
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(GroupMessage::class);
+    }
+
+    public function files()
+    {
+        return $this->hasMany(GroupFile::class);
     }
 }

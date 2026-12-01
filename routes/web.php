@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\CollaborationController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KanbanController;
@@ -29,6 +30,16 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/kanban', [KanbanController::class, 'index'])->name('kanban.index');
     Route::get('/statistics', StatisticsController::class)->name('statistics.index');
+    Route::get('/collaboration', [CollaborationController::class, 'index'])->name('collaboration.index');
+    Route::get('/collaboration/{group}', [CollaborationController::class, 'show'])->name('collaboration.show');
+    Route::post('/collaboration', [CollaborationController::class, 'store'])->name('collaboration.store');
+    Route::post('/collaboration/join', [CollaborationController::class, 'join'])->name('collaboration.join');
+    Route::patch('/collaboration/{group}', [CollaborationController::class, 'update'])->name('collaboration.update');
+    Route::delete('/collaboration/{group}', [CollaborationController::class, 'destroy'])->name('collaboration.destroy');
+    Route::delete('/collaboration/{group}/members/{user}', [CollaborationController::class, 'removeMember'])->name('collaboration.members.destroy');
+    Route::post('/collaboration/{group}/tasks', [CollaborationController::class, 'storeTask'])->name('collaboration.tasks.store');
+    Route::patch('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'updateTask'])->name('collaboration.tasks.update');
+    Route::delete('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'destroyTask'])->name('collaboration.tasks.destroy');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
 
     Route::resource('agendas', AgendaController::class)
