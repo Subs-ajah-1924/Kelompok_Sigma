@@ -16,22 +16,22 @@
         @media (prefers-reduced-motion: reduce) { .dashboard-float { animation: none; } }
     </style>
 </head>
-<body class="bg-[#fcfbff] font-sans text-[#111936] antialiased selection:bg-indigo-600 selection:text-white">
-    <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-        <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-10" aria-label="Navigasi utama">
-            <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="TasKuy beranda">
-                <img src="{{ asset('images/logo-small.webp') }}" alt="TasKuy" class="h-10 w-10 rounded-xl object-cover shadow-sm">
-                <span class="text-xl font-extrabold tracking-tight text-indigo-700">TasKuy</span>
+<body class="bg-[#fcfbff] font-sans text-[#111936] antialiased selection:bg-indigo-600 selection:text-white pt-16">
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl shadow-sm">
+        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10" aria-label="Navigasi utama">
+            <a href="{{ url('/') }}" class="flex items-center gap-2.5 transition-transform hover:scale-105" aria-label="TasKuy beranda">
+                <img src="{{ asset('images/logo-small.webp') }}" alt="TasKuy" class="h-9 w-9 rounded-xl object-cover shadow-sm ring-1 ring-indigo-100">
+                <span class="text-lg font-extrabold tracking-tight text-indigo-700">TasKuy</span>
             </a>
-            <div class="hidden items-center gap-9 text-sm font-semibold text-slate-500 md:flex">
+            <div class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
                 <a href="#beranda" class="text-indigo-600 transition hover:text-indigo-700">Beranda</a>
-                <a href="#fitur" class="transition hover:text-indigo-600">Fitur</a>
-                <a href="#tentang" class="transition hover:text-indigo-600">Tentang</a>
+                <a href="#fitur" class="transition hover:text-indigo-700">Fitur</a>
+                <a href="#tentang" class="transition hover:text-indigo-700">Tentang</a>
             </div>
-            <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('login') }}" class="hidden px-3 py-2 text-sm font-semibold text-slate-700 transition hover:text-indigo-600 sm:block">Masuk</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('login') }}" class="hidden px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-indigo-600 sm:block">Masuk</a>
                 @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">Daftar Akun</a>
+                    <a href="{{ route('register') }}" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:bg-indigo-700 active:scale-95">Daftar Akun</a>
                 @endif
             </div>
         </nav>

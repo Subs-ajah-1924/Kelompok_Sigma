@@ -37,7 +37,11 @@
             }
         </style>
         
-        <div x-data="appLayout" class="min-h-screen">
+        <div 
+            x-data="appLayout" 
+            class="min-h-screen"
+            @touchstart="mobile.handleTouchStart($event)"
+            @touchend="mobile.handleTouchEnd($event)">
             <x-layouts.logout-modal />
 
             <!-- Desktop Sidebar -->
@@ -56,8 +60,19 @@
             <!-- Mobile Navigation -->
             <x-layouts.mobile-nav :items="$navItems" />
 
+            <!-- Bottom Navigation -->
+            @php
+                $bottomNavItems = [
+                    ['route' => 'dashboard', 'label' => 'Home', 'icon' => 'home'],
+                    ['route' => 'tasks.index', 'label' => 'Tugas', 'icon' => 'task_alt'],
+                    ['route' => 'kanban.index', 'label' => 'Kanban', 'icon' => 'view_kanban'],
+                    ['route' => 'collaboration.index', 'label' => 'Kolaborasi', 'icon' => 'groups'],
+                ];
+            @endphp
+            <x-layouts.bottom-nav :items="$bottomNavItems" />
+
             <!-- Main Content Area -->
-            <div class="lg:pl-sidebar min-h-screen pt-header lg:pt-0" :class="!desktop.sidebarExpanded ? 'lg:!pl-0' : ''">
+            <div class="lg:pl-sidebar min-h-screen pt-header pb-bottom-nav lg:pb-0 lg:pt-0" :class="!desktop.sidebarExpanded ? 'lg:!pl-0' : ''">
                 <x-layouts.header />
 
                 @isset($header)

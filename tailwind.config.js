@@ -17,6 +17,7 @@ export default {
             spacing: {
                 'sidebar': 'var(--sidebar-width)',
                 'header': 'var(--header-height)',
+                'bottom-nav': 'var(--bottom-nav-height)',
             },
             zIndex: {
                 'modal': 'var(--z-modal)',

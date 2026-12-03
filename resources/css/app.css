@@ -14,9 +14,14 @@ html,
 body {
   max-width: 100%;
   overflow-x: hidden;
+  touch-action: pan-y;
 }
 
 @media (max-width: 1023px) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
   dialog {
     width: calc(100% - 2rem);
     max-width: calc(100% - 2rem);
@@ -55,6 +60,7 @@ select {
   /* Layout tokens */
   --sidebar-width: 240px;
   --header-height: 64px;
+  --bottom-nav-height: 64px;
   
   /* Z-index tokens */
   --z-modal: 100;
