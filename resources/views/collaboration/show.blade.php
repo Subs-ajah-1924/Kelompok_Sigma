@@ -54,36 +54,86 @@
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm"><h2 class="font-bold text-on-surface">Anggota ({{ $group->members->count() }})</h2><div class="mt-4 space-y-3">@foreach ($group->members as $member)<div class="flex items-center gap-3"><div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 font-bold text-primary">@if ($member->avatar)<img src="{{ asset('storage/'.$member->avatar) }}" alt="Foto profil {{ $member->name }}" class="h-full w-full object-cover">@else<div class="flex h-full w-full items-center justify-center">{{ strtoupper(substr($member->name, 0, 1)) }}</div>@endif</div><div class="min-w-0"><p class="truncate text-sm font-semibold text-on-surface">{{ $member->name }}</p><p class="text-xs text-on-surface-variant">{{ $member->pivot->role === 'owner' ? 'Ketua' : 'Anggota' }}</p></div></div>@endforeach</div></section>
             <section class="rounded-2xl bg-primary p-5 text-white shadow-sm"><p class="text-xs font-semibold uppercase tracking-wider text-white/70">Progress</p><p class="mt-1 text-3xl font-bold">{{ $total ? round($done / $total * 100) : 0 }}%</p><div class="mt-4 h-2 rounded-full bg-white/20"><div class="h-full rounded-full bg-white" style="width: {{ $total ? round($done / $total * 100) : 0 }}%"></div></div></section>
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
-                <h2 class="font-bold text-on-surface">Diskusi</h2>
-                <div class="mt-4 space-y-3">
-                    <div class="h-64 overflow-y-auto space-y-3 pr-2 flex flex-col-reverse" id="chat-container">
-                        <div class="flex flex-col gap-3">
-                            @forelse($group->messages->sortBy('created_at') as $message)
-                                <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'flex-row-reverse' : '' }}">
-                                    <div class="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm order-2">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-on-surface flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">chat</span>
+                        Diskusi Kelompok
+                    </h2>
+                    <span class="text-xs font-semibold text-on-surface-variant">{{ $group->messages->count() }} pesan</span>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="h-80 overflow-y-auto flex flex-col gap-4 pr-1" id="chat-container">
+                        @forelse($group->messages->sortBy('created_at') as $message)
+                            <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
+                                @if ($message->user_id !== auth()->id())
+                                    <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
                                         @if ($message->user->avatar)
                                             <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
                                         @else
                                             {{ strtoupper(substr($message->user->name, 0, 1)) }}
                                         @endif
                                     </div>
-                                    <div class="max-w-[75%] rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white rounded-br-none order-1' : 'bg-surface-container-high text-on-surface rounded-bl-none order-1' }} p-3 text-sm shadow-sm">
-                                        <p class="font-bold text-[10px] opacity-70">{{ $message->user->name }}</p>
-                                        <p class="leading-snug">{{ $message->message }}</p>
+                                @endif
+                                
+                                <div class="max-w-[85%] flex flex-col {{ $message->user_id === auth()->id() ? 'items-end' : 'items-start' }}">
+                                    @if ($message->user_id !== auth()->id())
+                                        <span class="text-[10px] text-on-surface-variant mb-1 ml-1">{{ $message->user->name }}</span>
+                                    @endif
+                                    <div class="rounded-2xl {{ $message->user_id === auth()->id() ? 'bg-primary text-white rounded-tr-none' : 'bg-surface-container-high text-on-surface rounded-tl-none' }} px-4 py-2.5 text-sm shadow-sm">
+                                        <p class="leading-relaxed">{{ $message->message }}</p>
+                                        <p class="text-[9px] {{ $message->user_id === auth()->id() ? 'text-white/70' : 'text-on-surface-variant/70' }} mt-1 text-right">{{ $message->created_at->format('H:i') }}</p>
                                     </div>
                                 </div>
-                            @empty
-                                <p class="text-xs text-on-surface-variant text-center my-auto">Belum ada pesan.</p>
-                            @endforelse
-                        </div>
+                                
+                                @if ($message->user_id === auth()->id())
+                                    <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
+                                        @if ($message->user->avatar)
+                                            <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
+                                        @else
+                                            {{ strtoupper(substr($message->user->name, 0, 1)) }}
+                                        @endif
+                                    </div>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="text-xs text-on-surface-variant text-center my-auto">Belum ada pesan.</p>
+                        @endforelse
                     </div>
-                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="mt-3 flex gap-2">
+
+                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2" id="chat-form">
                         @csrf
-                        <input name="message" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border-outline-variant bg-surface-container-low px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none">
-                        <button class="rounded-xl bg-primary p-2 text-white"><span class="material-symbols-outlined">send</span></button>
+                        <input name="message" id="message-input" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
+                        <button type="submit" class="rounded-xl bg-primary p-2 text-white shadow-sm hover:opacity-90 transition">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
                     </form>
                 </div>
             </section>
+            
+            <script>
+                const container = document.getElementById('chat-container');
+                
+                // Scroll to bottom on initial load
+                container.scrollTop = container.scrollHeight;
+                
+                // Smart scroll: scroll to bottom only if user is already near the bottom
+                const scrollToBottomIfNearBottom = () => {
+                    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100;
+                    if (isNearBottom) {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                };
+
+                // Enhance form submission to scroll
+                document.getElementById('chat-form').addEventListener('submit', function() {
+                    this.querySelector('button').disabled = true;
+                    // Trigger scroll after brief delay to allow DOM to settle
+                    setTimeout(() => {
+                        container.scrollTop = container.scrollHeight;
+                    }, 100);
+                });
+            </script>
         </aside>
     </div>
 
