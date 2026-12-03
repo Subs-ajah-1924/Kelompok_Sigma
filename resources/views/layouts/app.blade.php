@@ -26,7 +26,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/kanban.js'])
     </head>
     <body class="font-sans antialiased bg-background text-on-surface">
         @auth
@@ -86,7 +86,7 @@
                         </div>
                     @endisset
 
-                    <x-layouts.flash-messages />
+                    <x-ui.toast />
 
                     {{ $slot }}
                 </div>

@@ -173,6 +173,7 @@ class TaskController extends Controller
             return response()->json([
                 'status' => $task->status->value,
                 'label' => $task->status->label(),
+                'message' => 'Status tugas berhasil diubah',
             ]);
         }
 
