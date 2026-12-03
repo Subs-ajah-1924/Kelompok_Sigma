@@ -14,7 +14,21 @@ export default {
             boxShadow: {
                 xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
             },
+            spacing: {
+                'sidebar': 'var(--sidebar-width)',
+                'header': 'var(--header-height)',
+            },
+            zIndex: {
+                'modal': 'var(--z-modal)',
+                'mobile-drawer': 'var(--z-mobile-drawer)',
+                'mobile-overlay': 'var(--z-mobile-overlay)',
+                'dropdown': 'var(--z-dropdown)',
+                'sidebar': 'var(--z-sidebar)',
+                'mobile-header': 'var(--z-mobile-header)',
+                'header': 'var(--z-header)',
+            },
             colors: {
+        "dark-surface": "rgb(var(--color-dark-surface) / <alpha-value>)",
         "surface": "rgb(var(--color-surface) / <alpha-value>)",
         "surface-dim": "rgb(var(--color-surface-dim) / <alpha-value>)",
         "surface-bright": "rgb(var(--color-surface-bright) / <alpha-value>)",

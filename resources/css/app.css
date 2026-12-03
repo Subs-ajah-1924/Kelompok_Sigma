@@ -52,6 +52,22 @@ select {
 }
 
 :root {
+  /* Layout tokens */
+  --sidebar-width: 240px;
+  --header-height: 64px;
+  
+  /* Z-index tokens */
+  --z-modal: 100;
+  --z-mobile-drawer: 60;
+  --z-mobile-overlay: 59;
+  --z-dropdown: 50;
+  --z-sidebar: 40;
+  --z-mobile-header: 40;
+  --z-header: 30;
+  
+  /* Color tokens */
+  --color-dark-surface: 10 12 22;
+  
   --color-surface: 250 248 255;
   --color-surface-dim: 210 217 244;
   --color-surface-bright: 250 248 255;
