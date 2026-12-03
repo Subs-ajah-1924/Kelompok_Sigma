@@ -15,6 +15,12 @@ class ViewServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::composer('layouts.app', LayoutComposer::class);
+        View::composer('layouts.app', function ($view) {
+            if (! auth()->check()) {
+                return;
+            }
+
+            app(LayoutComposer::class)->compose($view);
+        });
     }
 }

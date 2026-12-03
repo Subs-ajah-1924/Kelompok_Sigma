@@ -32,7 +32,14 @@ class LayoutComposer
 
     private function getThemeColors(): array
     {
-        $themeColor = auth()->check() ? (auth()->user()->theme_color ?? 'indigo') : 'indigo';
+        if (! auth()->check()) {
+            return [
+                'primary' => '79 70 229',
+                'primaryContainer' => '79 70 229',
+            ];
+        }
+
+        $themeColor = auth()->user()->theme_color ?? 'indigo';
 
         $themePrimary = match ($themeColor) {
             'rose' => '225 29 72',
