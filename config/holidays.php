@@ -31,6 +31,7 @@ return [
     '2027-05-20' => 'Hari Raya Waisak',
     '2027-06-01' => 'Hari Lahir Pancasila',
     '2027-06-06' => 'Tahun Baru Hijriah',
+    '2027-08-14' => 'Hari Pramuka',
     '2027-08-17' => 'Proklamasi Kemerdekaan',
     '2027-12-25' => 'Hari Raya Natal',
 ];
