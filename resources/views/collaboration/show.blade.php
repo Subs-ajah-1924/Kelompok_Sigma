@@ -101,39 +101,15 @@
                         @endforelse
                     </div>
 
-                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2" id="chat-form">
+                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2">
                         @csrf
-                        <input name="message" id="message-input" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
+                        <input name="message" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
                         <button type="submit" class="rounded-xl bg-primary p-2 text-white shadow-sm hover:opacity-90 transition">
                             <span class="material-symbols-outlined">send</span>
                         </button>
                     </form>
                 </div>
             </section>
-            
-            <script>
-                const container = document.getElementById('chat-container');
-                
-                // Scroll to bottom on initial load
-                container.scrollTop = container.scrollHeight;
-                
-                // Smart scroll: scroll to bottom only if user is already near the bottom
-                const scrollToBottomIfNearBottom = () => {
-                    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100;
-                    if (isNearBottom) {
-                        container.scrollTop = container.scrollHeight;
-                    }
-                };
-
-                // Enhance form submission to scroll
-                document.getElementById('chat-form').addEventListener('submit', function() {
-                    this.querySelector('button').disabled = true;
-                    // Trigger scroll after brief delay to allow DOM to settle
-                    setTimeout(() => {
-                        container.scrollTop = container.scrollHeight;
-                    }, 100);
-                });
-            </script>
         </aside>
     </div>
 
