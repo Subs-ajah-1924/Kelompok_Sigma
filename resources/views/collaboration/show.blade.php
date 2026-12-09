@@ -101,15 +101,25 @@
                         @endforelse
                     </div>
 
-                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2">
+                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2" id="chat-form">
                         @csrf
-                        <input name="message" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
+                        <input name="message" id="message-input" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
                         <button type="submit" class="rounded-xl bg-primary p-2 text-white shadow-sm hover:opacity-90 transition">
                             <span class="material-symbols-outlined">send</span>
                         </button>
                     </form>
                 </div>
             </section>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const container = document.getElementById('chat-container');
+                    if (container) {
+                        // Scroll to bottom automatically on page load
+                        container.scrollTop = container.scrollHeight;
+                    }
+                });
+            </script>
         </aside>
     </div>
 
