@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\MessageSent;
 use App\Models\Group;
 use App\Models\Task;
 use App\Models\User;
 use App\TaskStatus;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -162,18 +160,16 @@ class CollaborationController extends Controller
         return view('collaboration.tasks.show', compact('group', 'task'));
     }
 
-    public function storeMessage(Request $request, Group $group): JsonResponse
+    public function storeMessage(Request $request, Group $group): RedirectResponse
     {
         $this->ensureMember($request, $group);
         $data = $request->validate(['message' => ['required', 'string', 'max:2000']]);
-        $message = $group->messages()->create([
+        $group->messages()->create([
             'user_id' => $request->user()->id,
             'message' => $data['message'],
-        ])->load('user');
+        ]);
 
-        broadcast(new MessageSent($message))->toOthers();
-
-        return response()->json(['message' => $message]);
+        return back()->with('success', 'Pesan dikirim.');
     }
 
     public function storeComment(Request $request, Group $group, Task $task): RedirectResponse
