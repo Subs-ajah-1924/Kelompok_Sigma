@@ -110,6 +110,16 @@
                     </form>
                 </div>
             </section>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const container = document.getElementById('chat-container');
+                    if (container) {
+                        // Auto scroll ke pesan paling bawah saat dimuat atau setelah kirim pesan
+                        container.scrollTop = container.scrollHeight;
+                    }
+                });
+            </script>
         </aside>
     </div>
 
