@@ -101,10 +101,10 @@
                         @endforelse
                     </div>
 
-                    <form method="POST" action="{{ route('collaboration.messages.store', $group) }}" class="flex gap-2" id="chat-form">
+                    <form id="chat-form" class="flex gap-2">
                         @csrf
                         <input name="message" id="message-input" required placeholder="Tulis pesan..." class="flex-1 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:ring-1 focus:ring-primary outline-none">
-                        <button type="submit" class="rounded-xl bg-primary p-2 text-white shadow-sm hover:opacity-90 transition">
+                        <button type="submit" id="send-button" class="rounded-xl bg-primary p-2 text-white shadow-sm hover:opacity-90 transition">
                             <span class="material-symbols-outlined">send</span>
                         </button>
                     </form>
@@ -113,26 +113,49 @@
             
             <script>
                 const container = document.getElementById('chat-container');
+                const form = document.getElementById('chat-form');
+                const groupId = {{ $group->id }};
                 
-                // Scroll to bottom on initial load
                 container.scrollTop = container.scrollHeight;
                 
-                // Smart scroll: scroll to bottom only if user is already near the bottom
-                const scrollToBottomIfNearBottom = () => {
-                    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100;
-                    if (isNearBottom) {
-                        container.scrollTop = container.scrollHeight;
-                    }
-                };
+                window.Echo.private('chat.' + groupId)
+                    .listen('MessageSent', (e) => {
+                        appendMessage(e.message, false);
+                    });
 
-                // Enhance form submission to scroll
-                document.getElementById('chat-form').addEventListener('submit', function() {
-                    this.querySelector('button').disabled = true;
-                    // Trigger scroll after brief delay to allow DOM to settle
-                    setTimeout(() => {
-                        container.scrollTop = container.scrollHeight;
-                    }, 100);
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const input = document.getElementById('message-input');
+                    const msg = input.value;
+                    const btn = document.getElementById('send-button');
+                    
+                    btn.disabled = true;
+                    
+                    axios.post('{{ route("collaboration.messages.store", $group) }}', { message: msg })
+                        .then(res => {
+                            appendMessage(res.data.message, true);
+                            input.value = '';
+                            btn.disabled = false;
+                        });
                 });
+
+                function appendMessage(msg, isMe) {
+                    const html = \`
+                        <div class="flex gap-2 items-end \${isMe ? 'justify-end' : 'justify-start'}">
+                            \${!isMe ? \`<div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">\${msg.user.name[0]}</div>\` : ''}
+                            <div class="max-w-[85%] flex flex-col \${isMe ? 'items-end' : 'items-start'}">
+                                \${!isMe ? \`<span class="text-[10px] text-on-surface-variant mb-1 ml-1">\${msg.user.name}</span>\` : ''}
+                                <div class="rounded-2xl \${isMe ? 'bg-primary text-white rounded-tr-none' : 'bg-surface-container-high text-on-surface rounded-tl-none'} px-4 py-2.5 text-sm shadow-sm">
+                                    <p class="leading-relaxed">\${msg.message}</p>
+                                    <p class="text-[9px] \${isMe ? 'text-white/70' : 'text-on-surface-variant/70'} mt-1 text-right">Baru saja</p>
+                                </div>
+                            </div>
+                            \${isMe ? \`<div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">\${msg.user.name[0]}</div>\` : ''}
+                        </div>
+                    \`;
+                    container.insertAdjacentHTML('beforeend', html);
+                    container.scrollTop = container.scrollHeight;
+                }
             </script>
         </aside>
     </div>
