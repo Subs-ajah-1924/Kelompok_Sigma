@@ -17,7 +17,6 @@ jobs:
           host: ${{ secrets.AZURE_HOST }}
           username: ${{ secrets.AZURE_USER }}
           key: ${{ secrets.AZURE_SSH_KEY }}
-          fingerprint: ${{ secrets.AZURE_FINGERPRINT }}
           port: 22
           script: |
             set -e
