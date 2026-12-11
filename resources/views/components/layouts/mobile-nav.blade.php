@@ -9,7 +9,10 @@
         aria-controls="mobile-sidebar">
         <x-ui.icon name="menu" size="21" />
     </button>
-    <a href="{{ route('dashboard') }}" class="font-headline-sm text-headline-sm font-bold text-primary">TasKuy</a>
+    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-headline-sm text-headline-sm font-bold text-primary">
+        <x-ui.brand-mark class="w-7 h-7 rounded-md" />
+        <span>TasKuy</span>
+    </a>
     <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center font-label-sm text-label-sm font-semibold" aria-label="Profil pengguna">
         {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
     </div>
@@ -41,9 +44,7 @@
     <div class="flex flex-col gap-5">
         <div class="flex items-center justify-between px-2 h-16">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0">
-                    <img src="{{ asset('images/logo-small.webp') }}" alt="" class="w-full h-full object-cover">
-                </div>
+                <x-ui.brand-mark class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
                 <span class="font-headline-md text-headline-md tracking-tight font-bold">TasKuy</span>
             </div>
         </div>
