@@ -17,7 +17,7 @@
             <div class="grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_60px_rgba(15,23,42,0.10)] lg:grid-cols-[0.9fr_1.1fr]">
                 <section class="flex flex-col justify-center px-7 py-10 sm:px-12 lg:px-16">
                     <div class="mb-10 flex items-center gap-3">
-                        <img src="{{ asset('images/logo-small.webp') }}" alt="TasKuy Logo" class="h-11 w-11 rounded-xl shadow-sm">
+                        <x-ui.brand-mark class="h-11 w-11 rounded-xl shadow-sm" />
                         <span class="text-2xl font-extrabold tracking-tight text-slate-900">Tas<span class="text-cyan-500">Kuy</span></span>
                     </div>
                     {{ $slot }}
