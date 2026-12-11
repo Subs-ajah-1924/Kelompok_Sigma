@@ -58,7 +58,7 @@
                 class="hidden lg:flex" />
 
             <!-- Mobile Navigation -->
-            <x-layouts.mobile-nav :items="$navItems" />
+            <x-layouts.mobile-nav :items="$navItems" :toolItems="$toolItems" />
 
             <!-- Bottom Navigation -->
             @php
