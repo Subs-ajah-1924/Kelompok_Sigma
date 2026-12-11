@@ -13,6 +13,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-slate-100 font-['Plus_Jakarta_Sans'] text-slate-900 antialiased">
+        <a href="{{ url('/') }}" class="fixed left-4 top-4 z-50 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:border-cyan-200 hover:bg-white hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 sm:left-6 sm:top-6" aria-label="Keluar dari formulir dan kembali ke beranda">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Keluar</span>
+        </a>
         <main class="flex min-h-screen items-center justify-center px-4 py-6 sm:px-8 lg:px-12">
             <div class="grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_60px_rgba(15,23,42,0.10)] lg:grid-cols-[0.9fr_1.1fr]">
                 <section class="flex flex-col justify-center px-7 py-10 sm:px-12 lg:px-16">

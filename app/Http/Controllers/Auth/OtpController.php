@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 
 class OtpController extends Controller
@@ -25,7 +26,18 @@ class OtpController extends Controller
 
         $user = User::find($request->session()->get('otp_user_id'));
 
-        if (! $user || $user->otp_code !== $request->otp || Carbon::now()->greaterThan($user->otp_expires_at)) {
+        if (! $user || ! $user->otp_expires_at || Carbon::now()->greaterThan($user->otp_expires_at) || ! Hash::check($request->otp, (string) $user->otp_code)) {
+            $attempts = $request->session()->get('otp_attempts', 0) + 1;
+            $request->session()->put('otp_attempts', $attempts);
+
+            if ($attempts >= 5) {
+                $request->session()->forget(['otp_user_id', 'otp_attempts']);
+
+                return redirect()->route('register')->withErrors([
+                    'otp' => 'Terlalu banyak percobaan OTP. Silakan daftar ulang.',
+                ]);
+            }
+
             return back()->withErrors(['otp' => 'Kode OTP tidak valid atau sudah kedaluwarsa.']);
         }
 
@@ -36,7 +48,7 @@ class OtpController extends Controller
         ]);
 
         auth()->login($user);
-        $request->session()->forget('otp_user_id');
+        $request->session()->forget(['otp_user_id', 'otp_attempts']);
 
         return redirect()->route('dashboard');
     }
@@ -48,16 +60,21 @@ class OtpController extends Controller
             return redirect()->route('register');
         }
 
+        if ($user->otp_expires_at && Carbon::now()->lessThan($user->otp_expires_at->copy()->subMinutes(9))) {
+            return back()->withErrors(['otp' => 'Silakan tunggu sebelum meminta OTP baru.']);
+        }
+
         $this->sendOtp($user);
+        $request->session()->put('otp_attempts', 0);
 
         return back()->with('success', 'OTP baru telah dikirim.');
     }
 
     public static function sendOtp(User $user)
     {
-        $otp = rand(100000, 999999);
+        $otp = (string) random_int(100000, 999999);
         $user->update([
-            'otp_code' => $otp,
+            'otp_code' => Hash::make($otp),
             'otp_expires_at' => Carbon::now()->addMinutes(10),
         ]);
 

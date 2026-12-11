@@ -18,20 +18,23 @@
 </head>
 <body class="bg-[#fcfbff] font-sans text-[#111936] antialiased selection:bg-indigo-600 selection:text-white pt-16">
     <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl shadow-sm">
-        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10" aria-label="Navigasi utama">
-            <a href="{{ url('/') }}" class="flex items-center gap-2.5 transition-transform hover:scale-105" aria-label="TasKuy beranda">
+        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-10" aria-label="Navigasi utama">
+            <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-2 transition-transform hover:scale-105" aria-label="TasKuy beranda">
                 <x-ui.brand-mark class="h-9 w-9 rounded-xl shadow-sm ring-1 ring-indigo-100" />
-                <span class="text-lg font-extrabold tracking-tight text-indigo-700">TasKuy</span>
+                <span class="text-base font-extrabold tracking-tight text-indigo-700 sm:text-lg">TasKuy</span>
             </a>
             <div class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
                 <a href="#beranda" class="text-indigo-600 transition hover:text-indigo-700">Beranda</a>
                 <a href="#fitur" class="transition hover:text-indigo-700">Fitur</a>
                 <a href="#tentang" class="transition hover:text-indigo-700">Tentang</a>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('login') }}" class="hidden px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-indigo-600 sm:block">Masuk</a>
+            <div class="flex shrink-0 items-center gap-1 sm:gap-3">
+                <a href="{{ route('login') }}" class="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-white px-2 py-2 text-xs font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 sm:gap-1.5 sm:px-4 sm:text-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+                    <span>Masuk</span>
+                </a>
                 @if (Route::has('register'))
-                    <a href="{{ route('register') }}" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:bg-indigo-700 active:scale-95">Daftar Akun</a>
+                    <a href="{{ route('register') }}" class="shrink-0 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:bg-indigo-700 active:scale-95 sm:px-5 sm:text-sm">Daftar Akun</a>
                 @endif
             </div>
         </nav>
