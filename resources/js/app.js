@@ -2,6 +2,23 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
+window.togglePassword = (inputId, iconId) => {
+    const passwordInput = document.getElementById(inputId);
+    const eyeIcon = document.getElementById(iconId);
+    const toggleButton = eyeIcon?.closest('button');
+
+    if (!passwordInput || !eyeIcon || !toggleButton) {
+        return;
+    }
+
+    const isVisible = passwordInput.type === 'password';
+
+    passwordInput.type = isVisible ? 'text' : 'password';
+    eyeIcon.textContent = isVisible ? 'visibility_off' : 'visibility';
+    toggleButton.setAttribute('aria-label', isVisible ? 'Sembunyikan password' : 'Tampilkan password');
+    toggleButton.setAttribute('aria-pressed', String(isVisible));
+};
+
 Alpine.data('appLayout', () => ({
     mobile: {
         sidebarOpen: false,
