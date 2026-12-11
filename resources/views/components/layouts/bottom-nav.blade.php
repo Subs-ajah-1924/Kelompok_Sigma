@@ -1,6 +1,6 @@
 @props(['items' => []])
 
-<nav class="bottom-nav fixed inset-x-0 bottom-0 z-mobile-header h-[calc(80px+env(safe-area-inset-bottom))] pointer-events-none lg:hidden" aria-label="Navigasi bawah">
+<nav class="bottom-nav fixed inset-x-0 bottom-0 z-mobile-header pointer-events-none lg:hidden" aria-label="Navigasi bawah">
     <div class="bottom-nav-stage pointer-events-auto relative mx-auto h-20 w-full max-w-[500px]">
         <svg class="bottom-nav-background pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 390 80" fill="none" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 24C0 10.745 10.745 0 24 0H138C154 0 157 8 162 20C169 36 181 42 195 42C209 42 221 36 228 20C233 8 236 0 252 0H366C379.255 0 390 10.745 390 24V80H0V24Z" fill="rgb(var(--color-surface-container-lowest))" />
