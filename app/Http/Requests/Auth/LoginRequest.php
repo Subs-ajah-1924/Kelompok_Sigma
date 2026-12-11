@@ -53,6 +53,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! app()->environment('local') && ! $user->is_verified) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun belum diverifikasi. Silakan selesaikan verifikasi OTP.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

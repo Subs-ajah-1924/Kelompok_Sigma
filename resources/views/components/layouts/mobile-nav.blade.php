@@ -13,9 +13,9 @@
         <x-ui.brand-mark class="w-7 h-7 rounded-md" />
         <span>TasKuy</span>
     </a>
-    <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center font-label-sm text-label-sm font-semibold" aria-label="Profil pengguna">
-        {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-    </div>
+    <a href="{{ route('profile.edit') }}" class="inline-flex rounded-full transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/40" aria-label="Buka profil {{ auth()->user()->name }}">
+        <x-ui.avatar :user="auth()->user()" size="sm" class="ring-2 ring-primary/20" />
+    </a>
 </div>
 
 <div
@@ -46,16 +46,6 @@
             <div class="flex items-center gap-3 min-w-0">
                 <x-ui.brand-mark class="w-10 h-10 rounded-xl shadow-sm shrink-0" />
                 <span class="font-headline-md text-headline-md tracking-tight font-bold">TasKuy</span>
-            </div>
-        </div>
-
-        <div class="rounded-xl bg-surface-container-low p-3 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-label-lg text-label-lg font-semibold shrink-0">
-                {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-            </div>
-            <div class="min-w-0">
-                <p class="font-label-lg text-label-lg font-semibold truncate">{{ auth()->user()->name }}</p>
-                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ auth()->user()->email }}</p>
             </div>
         </div>
 
@@ -101,13 +91,12 @@
 
     <div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/50">
         <x-layouts.sidebar-theme-toggle />
-        <button type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors text-left" aria-label="Pengaturan">
-            <x-ui.icon name="settings" size="20" />
-            <span>Pengaturan</span>
-        </button>
-        <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
-            <x-ui.icon name="person" size="20" />
-            <span>Profil</span>
+        <a href="{{ route('profile.edit') }}" @click="mobile.sidebarOpen = false" class="flex min-w-0 items-center gap-3 rounded-xl bg-surface-container-low p-3 transition-colors hover:bg-surface-container">
+            <x-ui.avatar :user="auth()->user()" size="md" class="shrink-0" />
+            <span class="min-w-0">
+                <span class="block truncate font-label-lg text-label-lg font-semibold text-on-surface">{{ auth()->user()->name }}</span>
+                <span class="block truncate font-body-sm text-body-sm text-on-surface-variant">{{ auth()->user()->email }}</span>
+            </span>
         </a>
         <button type="button" @click="modals.confirmLogout = true; mobile.sidebarOpen = false" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-error-container/40 hover:text-error transition-colors text-left">
             <x-ui.icon name="logout" size="20" />
