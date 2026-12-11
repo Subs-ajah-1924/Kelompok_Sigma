@@ -60,7 +60,7 @@ select {
   /* Layout tokens */
   --sidebar-width: 240px;
   --header-height: 64px;
-  --bottom-nav-height: calc(80px + max(env(safe-area-inset-bottom), 8px));
+  --bottom-nav-height: calc(80px + max(env(safe-area-inset-bottom), 20px));
   
   /* Z-index tokens */
   --z-modal: 100;
@@ -174,23 +174,8 @@ select {
 }
 
 .bottom-nav {
-  --bottom-nav-safe-area: max(env(safe-area-inset-bottom), 8px);
-  box-sizing: border-box;
-  display: flex;
-  height: calc(80px + var(--bottom-nav-safe-area));
-  align-items: flex-start;
-  padding-bottom: var(--bottom-nav-safe-area);
-}
-
-.bottom-nav::after {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--bottom-nav-safe-area);
-  background: rgb(var(--color-surface-container-lowest));
-  content: '';
+  bottom: max(env(safe-area-inset-bottom), 20px);
+  height: 80px;
 }
 
 .bottom-nav-background {
