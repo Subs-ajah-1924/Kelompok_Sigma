@@ -44,20 +44,20 @@
         <section class="relative overflow-hidden border-b border-indigo-100 bg-gradient-to-br from-indigo-50/80 via-white to-violet-50/70">
             <div class="absolute inset-0 landing-grid opacity-60"></div>
             <div class="absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-violet-200/40 blur-3xl"></div>
-            <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-[.9fr_1.1fr] lg:px-10 lg:py-28">
-                <div class="max-w-xl">
+            <div class="relative mx-auto grid w-full min-w-0 grid-cols-1 max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-[.9fr_1.1fr] lg:px-10 lg:py-28">
+                <div class="w-full min-w-0 max-w-xl">
                     <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 shadow-sm">
                         <span class="material-symbols-outlined text-[16px]">auto_awesome</span>Satu workspace untuk perjalanan kuliahmu
                     </div>
-                    <h1 class="text-4xl font-extrabold leading-[1.08] tracking-[-.04em] text-[#10183d] sm:text-5xl lg:text-[4.35rem]">Urus Kuliah Lebih Teratur, <span class="text-indigo-600">Fokus pada Hal yang Penting.</span></h1>
+                    <h1 class="min-w-0 break-words text-4xl font-extrabold leading-[1.08] tracking-[-.04em] text-[#10183d] sm:text-5xl lg:text-[4.35rem]">Urus Kuliah Lebih Teratur, <span class="text-indigo-600">Fokus pada Hal yang Penting.</span></h1>
                     <p class="mt-7 max-w-lg text-lg leading-8 text-slate-600">TasKuy membantu kamu mengelola tugas, mencatat materi, mengatur jadwal, dan memantau aktivitas kuliah dalam satu workspace.</p>
                     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                        <a href="{{ route('register') }}" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 font-bold text-white shadow-xl shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700"><span class="material-symbols-outlined">play_arrow</span>Mulai Sekarang</a>
-                        <a href="#fitur" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-6 font-bold text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-50">Jelajahi Fitur <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        <a href="{{ route('register') }}" class="inline-flex h-12 w-full min-w-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 font-bold text-white shadow-xl shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:w-auto"><span class="material-symbols-outlined">play_arrow</span>Mulai Sekarang</a>
+                        <a href="#fitur" class="inline-flex h-12 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-6 font-bold text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-50 sm:w-auto">Jelajahi Fitur <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
                     </div>
                     <div class="mt-9 flex items-center gap-3 text-sm text-slate-500"><div class="flex -space-x-2"><span class="h-8 w-8 rounded-full border-2 border-white bg-indigo-300"></span><span class="h-8 w-8 rounded-full border-2 border-white bg-amber-300"></span><span class="h-8 w-8 rounded-full border-2 border-white bg-emerald-300"></span><span class="h-8 w-8 rounded-full border-2 border-white bg-rose-300"></span></div><span>Dipercaya oleh mahasiswa<br>yang ingin lebih teratur</span></div>
                 </div>
-                <div class="relative dashboard-float lg:pl-4">
+                <div class="relative w-full min-w-0 max-w-full dashboard-float lg:pl-4">
                     <div class="absolute -inset-5 rounded-[2rem] bg-indigo-300/20 blur-2xl"></div>
                     <div class="relative overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-2xl shadow-indigo-900/15">
                         <div class="flex h-11 items-center gap-2 border-b border-slate-100 px-4"><span class="h-2.5 w-2.5 rounded-full bg-rose-300"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-300"></span><div class="ml-auto h-6 w-40 rounded-full bg-slate-100"></div></div>

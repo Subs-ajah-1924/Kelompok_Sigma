@@ -35,7 +35,7 @@
     x-transition:leave-start="translate-x-0"
     x-transition:leave-end="-translate-x-full"
     @keydown.escape.window="mobile.sidebarOpen = false"
-    class="lg:hidden fixed inset-y-0 left-0 z-mobile-drawer w-sidebar max-w-[85vw] bg-surface-container-lowest text-on-surface flex flex-col justify-between px-4 py-5 overflow-y-auto border-r border-outline-variant/50"
+    class="lg:hidden fixed inset-y-0 left-0 z-mobile-drawer w-sidebar max-w-[85vw] rounded-r-2xl bg-surface-container-lowest text-on-surface flex flex-col justify-between px-4 py-5 overflow-y-auto border-r border-outline-variant/50"
     style="display:none;"
     id="mobile-sidebar"
     role="dialog"
