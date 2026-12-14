@@ -4,16 +4,17 @@
 @endphp
 
 <div x-data="{ open: false }" class="relative">
-    <button 
-        @click="open = !open" 
-        class="relative p-2 rounded-xl text-white/80 dark:text-on-surface-variant hover:bg-white/10 dark:hover:bg-slate-800 hover:text-white dark:hover:text-on-surface transition-colors" 
-        aria-label="Notifications"
-        aria-expanded="false"
+    <button
+        type="button"
+        @click="open = !open"
+        :aria-expanded="open.toString()"
+        class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition hover:bg-surface-container hover:text-primary"
+        aria-label="Notifikasi{{ $unreadCount > 0 ? ', '.$unreadCount.' belum dibaca' : '' }}"
         aria-haspopup="true"
         aria-controls="notifications-dropdown">
-        <x-ui.icon name="notifications" size="20" />
+        <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
         @if($unreadCount > 0)
-            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-white dark:bg-error" aria-label="{{ $unreadCount }} unread notifications"></span>
+            <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-error" aria-hidden="true"></span>
         @endif
     </button>
 

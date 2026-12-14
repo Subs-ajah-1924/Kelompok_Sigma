@@ -73,16 +73,27 @@
 
             <!-- Main Content Area -->
             <div class="lg:pl-sidebar min-h-screen pt-header pb-bottom-nav lg:pb-0 lg:pt-0" :class="!desktop.sidebarExpanded ? 'lg:!pl-0' : ''">
-                <x-layouts.header />
-
-                @isset($header)
-                    <div class="hidden h-header lg:block"></div>
-                @endisset
-
                 <div class="mx-auto min-w-0 max-w-[1440px] overflow-x-hidden p-4 pt-20 lg:p-8">
                     @isset($header)
                         <div class="mb-5 min-w-0 lg:mb-6">
-                            {{ $header }}
+                            @if (request()->routeIs('dashboard'))
+                                {{ $header }}
+                            @else
+                                <div class="flex flex-wrap items-center justify-between gap-5 border-b border-outline-variant/50 pb-5">
+                                    <div class="flex min-w-0 flex-1 items-center gap-3">
+                                        <button
+                                            type="button"
+                                            @click="desktop.sidebarExpanded = !desktop.sidebarExpanded"
+                                            :aria-expanded="desktop.sidebarExpanded"
+                                            aria-label="Toggle sidebar"
+                                            class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition hover:bg-surface-container-low hover:text-on-surface lg:inline-flex">
+                                            <x-ui.icon name="menu" size="20" />
+                                        </button>
+                                        <div class="min-w-0 flex-1">{{ $header }}</div>
+                                    </div>
+                                    <x-layouts.page-header-actions />
+                                </div>
+                            @endif
                         </div>
                     @endisset
 
