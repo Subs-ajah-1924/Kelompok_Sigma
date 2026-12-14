@@ -1,24 +1,24 @@
-<div x-data="{ query: @js(request('q', '')), results: [], open: false }" class="relative flex items-center w-72">
-    <form method="GET" action="{{ route('tasks.index') }}" class="w-full relative flex items-center" @submit.prevent="window.location.href = '{{ route('tasks.index') }}?q=' + encodeURIComponent(query)">
+<div x-data="{ query: @js(request('q', '')), results: [], open: false }" class="relative flex w-full max-w-xs items-center lg:w-64 xl:w-72">
+    <form method="GET" action="{{ route('tasks.index') }}" class="flex w-full items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" @submit.prevent="window.location.href = '{{ route('tasks.index') }}?q=' + encodeURIComponent(query)">
         <label for="search-input" class="sr-only">Search tasks</label>
-        <x-ui.icon name="search" size="18" class="absolute left-3 text-white/70 dark:text-outline" />
-        <input 
+        <span class="material-symbols-outlined shrink-0 text-[19px] text-on-surface-variant" aria-hidden="true">search</span>
+        <input
             id="search-input"
-            name="q" 
-            x-model="query" 
-            autocomplete="off" 
+            name="q"
+            x-model="query"
+            autocomplete="off"
             @input.debounce.300ms="
                 if (query.trim().length > 0) {
                     fetch('{{ route('tasks.search') }}?q=' + encodeURIComponent(query))
                         .then(res => res.json())
                         .then(data => { results = data; open = true; });
                 } else { open = false; results = []; }
-            " 
-            @focus="if (query.trim().length > 0) open = true" 
-            class="w-full h-10 pl-9 pr-4 rounded-xl bg-white/10 dark:bg-slate-800 text-white dark:text-on-surface placeholder:text-white/60 dark:placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-white dark:focus:ring-[color:var(--color-primary-container)] transition-all border border-transparent focus:border-white" 
-            placeholder="Cari tugas..." 
-            type="text"
-            aria-label="Search tasks"
+            "
+            @focus="if (query.trim().length > 0) open = true"
+            class="w-full min-w-0 border-0 bg-transparent p-0 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-0"
+            placeholder="Cari tugas..."
+            type="search"
+            aria-label="Cari tugas"
             aria-autocomplete="list"
             aria-controls="search-results"
             :aria-expanded="open">

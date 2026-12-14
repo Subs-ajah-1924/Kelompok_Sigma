@@ -1,60 +1,177 @@
 <x-app-layout>
     <x-slot name="header">
-        <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Edit Tugas</h1>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('tasks.show', $task) }}" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant shadow-xs transition hover:bg-surface-container-low hover:text-on-surface" aria-label="Kembali ke Detail Tugas">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </a>
+                <div>
+                    <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface">Edit Tugas</h1>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Perbarui detail tugas atau sesuaikan jadwal tenggatnya.</p>
+                </div>
+            </div>
+        </div>
     </x-slot>
 
-    <div class="max-w-2xl">
-        <form method="POST" action="{{ route('tasks.update', $task) }}" class="rounded-2xl bg-surface-container-lowest p-6 border border-surface-container-high shadow-xs flex flex-col gap-5">
-            @csrf @method('PUT')
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-label-md text-on-surface-variant font-medium">Judul</label>
-                <input type="text" name="title" value="{{ old('title', $task->title) }}" class="h-11 px-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md" required>
-                @error('title') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
+    @php
+        $selectedDifficulty = old('difficulty', $task->difficulty->value);
+        $selectedStatus = old('status', $task->status->value);
+    @endphp
+
+    <form method="POST" action="{{ route('tasks.update', $task) }}" class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        @csrf
+        @method('PUT')
+
+        {{-- Left Column: Core Task Details --}}
+        <section class="flex min-w-0 flex-col gap-6 rounded-3xl border border-outline-variant/45 bg-surface-container-lowest p-5 shadow-[0_8px_30px_-10px_rgb(19_27_46/0.07)] dark:border-outline-variant/60 dark:shadow-none sm:p-7 lg:col-span-7" aria-labelledby="task-edit-heading">
+            <div class="flex items-center gap-3 border-b border-outline-variant/35 pb-4">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+                </span>
+                <div>
+                    <h2 id="task-edit-heading" class="font-title-md text-base font-bold text-on-surface">Detail Tugas</h2>
+                    <p class="font-body-sm text-xs text-on-surface-variant">Ubah informasi tugas lalu simpan perubahanmu.</p>
+                </div>
             </div>
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-label-md text-on-surface-variant font-medium">Deskripsi</label>
-                <textarea name="description" rows="4" class="px-4 py-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md">{{ old('description', $task->description) }}</textarea>
-                @error('description') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
+
+            {{-- Judul --}}
+            <div class="flex flex-col gap-1.5">
+                <label for="task-title" class="font-label-md text-sm font-semibold text-on-surface">
+                    Judul Tugas <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input
+                    id="task-title"
+                    type="text"
+                    name="title"
+                    value="{{ old('title', $task->title) }}"
+                    maxlength="150"
+                    enterkeyhint="next"
+                    @if ($errors->has('title')) aria-invalid="true" aria-describedby="task-title-error" @endif
+                    class="min-h-[48px] w-full rounded-2xl border border-outline-variant/70 bg-surface-container-low/70 px-4 font-body-md text-base text-on-surface placeholder:text-outline transition focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/25"
+                    required>
+                @error('title')
+                    <p id="task-title-error" class="font-body-sm text-xs font-medium text-error" role="alert">{{ $message }}</p>
+                @enderror
             </div>
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-label-md text-on-surface-variant font-medium">Mata Kuliah</label>
-                <select name="course_id" class="h-11 px-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md">
-                    <option value="">Tanpa mata kuliah</option>
-                    @foreach ($courses as $course)
-                        <option value="{{ $course->id }}" {{ old('course_id', $task->course_id) == $course->id ? 'selected' : '' }}>{{ $course->name }}</option>
+
+            {{-- Deskripsi --}}
+            <div class="flex flex-col gap-1.5">
+                <label for="task-description" class="font-label-md text-sm font-semibold text-on-surface">
+                    Deskripsi <span class="font-normal text-outline">(opsional)</span>
+                </label>
+                <textarea
+                    id="task-description"
+                    name="description"
+                    rows="4"
+                    maxlength="5000"
+                    placeholder="Tambahkan catatan pengerjaan, format pengumpulan, atau link referensi..."
+                    @if ($errors->has('description')) aria-invalid="true" aria-describedby="task-description-error" @endif
+                    class="w-full rounded-2xl border border-outline-variant/70 bg-surface-container-low/70 px-4 py-3 font-body-md text-base leading-relaxed text-on-surface placeholder:text-outline transition focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/25">{{ old('description', $task->description) }}</textarea>
+                @error('description')
+                    <p id="task-description-error" class="font-body-sm text-xs font-medium text-error" role="alert">{{ $message }}</p>
+                @enderror
+            </div>
+
+            {{-- Mata Kuliah --}}
+            <div class="flex flex-col gap-1.5">
+                <label for="task-course" class="font-label-md text-sm font-semibold text-on-surface">
+                    Mata Kuliah <span class="font-normal text-outline">(opsional)</span>
+                </label>
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined pointer-events-none absolute left-3.5 text-[20px] text-on-surface-variant" aria-hidden="true">book_2</span>
+                    <select
+                        id="task-course"
+                        name="course_id"
+                        @if ($errors->has('course_id')) aria-invalid="true" aria-describedby="task-course-error" @endif
+                        class="min-h-[48px] w-full cursor-pointer rounded-2xl border border-outline-variant/70 bg-surface-container-low/70 pl-11 pr-10 font-body-md text-base text-on-surface transition focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/25">
+                        <option value="">Tanpa mata kuliah</option>
+                        @foreach ($courses as $course)
+                            <option value="{{ $course->id }}" @selected((string) old('course_id', $task->course_id) === (string) $course->id)>{{ $course->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                @error('course_id')
+                    <p id="task-course-error" class="font-body-sm text-xs font-medium text-error" role="alert">{{ $message }}</p>
+                @enderror
+            </div>
+
+            {{-- Tingkat Kesulitan (Radio Choice Cards) --}}
+            <fieldset class="space-y-2.5">
+                <legend class="font-label-md text-sm font-semibold text-on-surface">
+                    Tingkat Kesulitan <span class="text-error" aria-hidden="true">*</span>
+                </legend>
+                <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    @foreach ([
+                        ['value' => 'mudah', 'label' => 'Mudah', 'hint' => 'Cepat selesai', 'dot' => 'bg-emerald-500'],
+                        ['value' => 'sedang', 'label' => 'Sedang', 'hint' => 'Butuh fokus', 'dot' => 'bg-amber-400'],
+                        ['value' => 'sulit', 'label' => 'Sulit', 'hint' => 'Prioritas utama', 'dot' => 'bg-rose-500'],
+                    ] as $diff)
+                        <label class="task-choice-card flex min-h-[58px] cursor-pointer items-center gap-3 rounded-2xl bg-surface-container-low/60 px-3.5 py-2.5">
+                            <input
+                                type="radio"
+                                name="difficulty"
+                                value="{{ $diff['value'] }}"
+                                class="visually-hidden"
+                                @checked($selectedDifficulty === $diff['value'])
+                                required>
+                            <span class="h-3 w-3 shrink-0 rounded-full {{ $diff['dot'] }}" aria-hidden="true"></span>
+                            <span class="min-w-0">
+                                <span class="block font-label-md text-sm font-semibold text-on-surface">{{ $diff['label'] }}</span>
+                                <span class="block font-label-xs text-[11px] text-on-surface-variant">{{ $diff['hint'] }}</span>
+                            </span>
+                        </label>
                     @endforeach
-                </select>
-                @error('course_id') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
-            </div>
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-label-md text-on-surface-variant font-medium">Deadline</label>
-                <input type="datetime-local" name="deadline" value="{{ old('deadline', $task->deadline->format('Y-m-d\TH:i')) }}" class="h-11 px-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md" required>
-                @error('deadline') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-2">
-                    <label class="font-label-md text-label-md text-on-surface-variant font-medium">Tingkat Kesulitan</label>
-                    <select name="difficulty" class="h-11 px-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md" required>
-                        @foreach (['mudah' => 'Mudah', 'sedang' => 'Sedang', 'sulit' => 'Sulit'] as $value => $label)
-                            <option value="{{ $value }}" {{ old('difficulty', $task->difficulty->value) === $value ? 'selected' : '' }}>{{ $label }}</option>
-                        @endforeach
-                    </select>
-                    @error('difficulty') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
                 </div>
-                <div class="flex flex-col gap-2">
-                    <label class="font-label-md text-label-md text-on-surface-variant font-medium">Status</label>
-                    <select name="status" class="h-11 px-4 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container font-body-md text-body-md">
-                        @foreach (['todo' => 'To Do', 'in_progress' => 'In Progress', 'done' => 'Done'] as $value => $label)
-                            <option value="{{ $value }}" {{ old('status', $task->status->value) === $value ? 'selected' : '' }}>{{ $label }}</option>
-                        @endforeach
-                    </select>
-                    @error('status') <p class="font-body-sm text-body-sm text-error">{{ $message }}</p> @enderror
+                @error('difficulty')
+                    <p class="font-body-sm text-xs font-medium text-error" role="alert">{{ $message }}</p>
+                @enderror
+            </fieldset>
+
+            {{-- Status (Segmented Radio Cards) --}}
+            <fieldset class="space-y-2.5">
+                <legend class="font-label-md text-sm font-semibold text-on-surface">Status Pengerjaan</legend>
+                <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    @foreach ([
+                        ['value' => 'todo', 'label' => 'To Do', 'icon' => 'radio_button_unchecked'],
+                        ['value' => 'in_progress', 'label' => 'In Progress', 'icon' => 'autorenew'],
+                        ['value' => 'done', 'label' => 'Done', 'icon' => 'check_circle'],
+                    ] as $st)
+                        <label class="task-choice-card flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-2xl bg-surface-container-low/60 px-3.5 py-2.5 text-center">
+                            <input
+                                type="radio"
+                                name="status"
+                                value="{{ $st['value'] }}"
+                                class="visually-hidden"
+                                @checked($selectedStatus === $st['value'])>
+                            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">{{ $st['icon'] }}</span>
+                            <span class="font-label-md text-sm font-semibold text-on-surface">{{ $st['label'] }}</span>
+                        </label>
+                    @endforeach
                 </div>
+                @error('status')
+                    <p class="font-body-sm text-xs font-medium text-error" role="alert">{{ $message }}</p>
+                @enderror
+            </fieldset>
+
+            {{-- Submit & Cancel Actions --}}
+            <div class="flex flex-col-reverse gap-2.5 border-t border-outline-variant/35 pt-5 sm:flex-row sm:items-center sm:justify-end">
+                <a href="{{ route('tasks.show', $task) }}" class="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-surface-container-low px-5 font-label-lg text-sm font-semibold text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface">
+                    Batal
+                </a>
+                <button type="submit" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-primary px-6 font-label-lg text-sm font-semibold text-on-primary shadow-[0_8px_20px_-6px_rgb(var(--color-primary)/0.55)] transition hover:brightness-95 active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-[19px]" aria-hidden="true">check</span>
+                    <span>Simpan Perubahan</span>
+                </button>
             </div>
-            <div class="flex items-center gap-3 pt-2">
-                <button type="submit" class="h-10 px-5 rounded-xl bg-primary hover:bg-primary text-white font-label-lg text-label-lg font-medium shadow-sm transition-all">Simpan</button>
-                <a href="{{ route('tasks.show', $task) }}" class="h-10 px-5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg font-medium transition-all flex items-center">Batal</a>
-            </div>
-        </form>
-    </div>
+        </section>
+
+        {{-- Right Column: Tactile Deadline Date & Time Picker --}}
+        <div class="min-w-0 lg:sticky lg:top-6 lg:col-span-5">
+            <x-ui.datetime-picker
+                name="deadline"
+                label="Deadline"
+                :value="old('deadline', $task->deadline->format('Y-m-d\TH:i'))"
+                :error="$errors->first('deadline')" />
+        </div>
+    </form>
 </x-app-layout>

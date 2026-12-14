@@ -294,4 +294,63 @@ class TaskTest extends TestCase
 
         $response->assertOk();
     }
+
+    public function test_task_index_filters_by_course_and_difficulty(): void
+    {
+        $user = User::factory()->create();
+        $courseA = Course::factory()->create(['user_id' => $user->id, 'name' => 'Algoritma']);
+        $courseB = Course::factory()->create(['user_id' => $user->id, 'name' => 'Basis Data']);
+
+        Task::factory()->create([
+            'user_id' => $user->id,
+            'course_id' => $courseA->id,
+            'title' => 'Tugas Algo Sulit',
+            'difficulty' => 'sulit',
+        ]);
+        Task::factory()->create([
+            'user_id' => $user->id,
+            'course_id' => $courseA->id,
+            'title' => 'Tugas Algo Mudah',
+            'difficulty' => 'mudah',
+        ]);
+        Task::factory()->create([
+            'user_id' => $user->id,
+            'course_id' => $courseB->id,
+            'title' => 'Tugas BD Sulit',
+            'difficulty' => 'sulit',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('tasks.index', [
+            'course_id' => $courseA->id,
+            'difficulty' => 'sulit',
+        ]));
+
+        $response->assertOk();
+        $this->assertSame(['Tugas Algo Sulit'], $response->viewData('tasks')->pluck('title')->all());
+        $response->assertSee('Tugas Algo Sulit');
+        $response->assertSee('name="course_id"', false);
+        $response->assertSee('name="difficulty"', false);
+        $response->assertSee(route('tasks.create'), false);
+        $response->assertSee('task-masonry', false);
+    }
+
+    public function test_create_and_edit_pages_render_custom_deadline_picker_and_radio_choices(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->create([
+            'user_id' => $user->id,
+            'deadline' => '2026-12-20 17:30:00',
+        ]);
+
+        $createResponse = $this->actingAs($user)->get(route('tasks.create'));
+        $createResponse->assertOk();
+        $createResponse->assertSee('deadlinePicker(', false);
+        $createResponse->assertSee('Waktu Tenggat');
+        $createResponse->assertSee('type="radio"', false);
+
+        $editResponse = $this->actingAs($user)->get(route('tasks.edit', $task));
+        $editResponse->assertOk();
+        $editResponse->assertSee('deadlinePicker(', false);
+        $editResponse->assertSee('2026-12-20T17:30', false);
+    }
 }

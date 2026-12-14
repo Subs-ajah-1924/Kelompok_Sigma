@@ -2,18 +2,17 @@
     $user = auth()->user();
 @endphp
 
-<div x-data="{ profileOpen: false }" class="relative pl-2 border-l border-white/20 dark:border-slate-700">
-    <button 
-        @click="profileOpen = !profileOpen" 
-        class="flex items-center gap-3 cursor-pointer focus:outline-none" 
-        aria-label="Profile menu"
-        aria-expanded="false"
+<div x-data="{ profileOpen: false }" class="relative">
+    <button
+        type="button"
+        @click="profileOpen = !profileOpen"
+        :aria-expanded="profileOpen.toString()"
+        class="inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2.5 sm:pr-4"
+        aria-label="Menu profil"
         aria-haspopup="true"
         aria-controls="profile-dropdown">
-        <x-ui.avatar :user="$user" size="sm" />
-        <div class="flex flex-col text-left">
-            <span class="font-label-md text-label-md text-white dark:text-on-surface font-semibold leading-tight">{{ $user->name }}</span>
-        </div>
+        <x-ui.avatar :user="$user" size="sm" class="shrink-0" />
+        <span class="max-w-28 truncate font-label-md text-label-md font-semibold text-on-surface">{{ $user->name }}</span>
     </button>
 
     <div 
