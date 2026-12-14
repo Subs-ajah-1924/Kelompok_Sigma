@@ -28,10 +28,9 @@
             </div>
 
             <div class="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3 lg:flex-initial">
-                <form method="GET" action="{{ route('tasks.index') }}" class="hidden w-full max-w-xs items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 sm:flex">
-                    <span class="material-symbols-outlined text-[19px] text-on-surface-variant" aria-hidden="true">search</span>
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari tugas..." aria-label="Cari tugas" class="w-full min-w-0 border-0 bg-transparent p-0 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
-                </form>
+                <div class="hidden sm:block">
+                    <x-features.search-bar />
+                </div>
 
                 <a href="{{ route('notifications.index') }}" class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition hover:bg-surface-container hover:text-primary" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
                     <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
