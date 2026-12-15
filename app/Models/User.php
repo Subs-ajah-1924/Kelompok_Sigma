@@ -25,6 +25,9 @@ class User extends Authenticatable
         'otp_code',
         'otp_expires_at',
         'is_verified',
+        'is_admin',
+        'is_active',
+        'last_login_at',
     ];
 
     protected $hidden = [
@@ -45,6 +48,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'otp_expires_at' => 'datetime',
             'is_verified' => 'boolean',
+            'is_admin' => 'boolean',
+            'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 

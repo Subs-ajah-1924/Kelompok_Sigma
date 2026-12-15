@@ -21,6 +21,10 @@ class LayoutComposer
             ['route' => 'statistics.index', 'label' => 'Statistik', 'icon' => 'bar_chart'],
         ];
 
+        if (auth()->user()?->is_admin) {
+            $toolItems[] = ['route' => 'admin.users.index', 'label' => 'Kelola User', 'icon' => 'admin_panel_settings'];
+        }
+
         $themeColors = $this->getThemeColors();
 
         $view->with([
