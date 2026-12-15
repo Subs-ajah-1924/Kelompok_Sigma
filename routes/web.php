@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/collaboration/{group}/tasks', [CollaborationController::class, 'storeTask'])->name('collaboration.tasks.store');
     Route::get('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'showTask'])->name('collaboration.tasks.show');
     Route::post('/collaboration/{group}/messages', [CollaborationController::class, 'storeMessage'])->name('collaboration.messages.store');
+    Route::post('/collaboration/{group}/tasks/{task}/comments', [CollaborationController::class, 'storeComment'])->name('collaboration.tasks.comments.store');
     Route::post('/collaboration/{group}/tasks/{task}/attachments', [TaskAttachmentController::class, 'store'])->name('tasks.attachments.store');
     Route::delete('/collaboration/{group}/tasks/{task}/attachments/{attachment}', [TaskAttachmentController::class, 'destroy'])->name('tasks.attachments.destroy');
     Route::get('/collaboration/{group}/tasks/{task}/attachments/{attachment}/download', [TaskAttachmentController::class, 'download'])->name('tasks.attachments.download');
