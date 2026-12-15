@@ -43,6 +43,7 @@ class RegisteredUserController extends Controller
         $user->forceFill([
             'is_verified' => true,
             'email_verified_at' => $user->email_verified_at ?? now(),
+            'last_login_at' => now(),
         ])->save();
         auth()->login($user);
         $request->session()->regenerate();
