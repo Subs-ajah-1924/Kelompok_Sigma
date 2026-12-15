@@ -19,6 +19,20 @@ window.togglePassword = (inputId, iconId) => {
     toggleButton.setAttribute('aria-pressed', String(isVisible));
 };
 
+document.addEventListener('click', event => {
+    const toggleButton = event.target.closest('[data-password-toggle]');
+
+    if (!toggleButton) {
+        return;
+    }
+
+    event.preventDefault();
+    window.togglePassword(
+        toggleButton.dataset.passwordToggle,
+        toggleButton.dataset.passwordIcon,
+    );
+});
+
 Alpine.data('appLayout', () => ({
     mobile: {
         sidebarOpen: false,

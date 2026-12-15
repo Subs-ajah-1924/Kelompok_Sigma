@@ -41,7 +41,7 @@
             </div>
             <div class="relative">
                 <x-text-input id="password" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 pr-12 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="password" name="password" required autocomplete="current-password" placeholder="Masukkan password" />
-                <button type="button" onclick="togglePassword('password', 'eye-icon-login')" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-cyan-600" aria-label="Tampilkan password">
+                <button type="button" data-password-toggle="password" data-password-icon="eye-icon-login" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-cyan-600" aria-label="Tampilkan password">
                     <span id="eye-icon-login" class="material-symbols-outlined text-[20px]">visibility</span>
                 </button>
             </div>
