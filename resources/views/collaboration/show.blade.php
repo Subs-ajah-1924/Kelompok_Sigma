@@ -65,6 +65,9 @@
                 <div class="space-y-4">
                     <div class="h-80 overflow-y-auto flex flex-col gap-4 pr-1" id="chat-container">
                         @forelse($group->messages->sortBy('created_at') as $message)
+                            @if ($loop->first || ! $message->created_at->isSameDay($group->messages->sortBy('created_at')->values()[$loop->index - 1]->created_at))
+                                <div class="my-2 flex items-center gap-3 text-[11px] font-semibold text-on-surface-variant"><span class="h-px flex-1 bg-outline-variant/50"></span><span class="rounded-full bg-surface-container-high px-3 py-1">{{ $message->created_at->translatedFormat('d F Y') }}</span><span class="h-px flex-1 bg-outline-variant/50"></span></div>
+                            @endif
                             <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
                                 @if ($message->user_id !== auth()->id())
                                     <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
