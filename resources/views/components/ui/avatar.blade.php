@@ -18,8 +18,8 @@
     $user = $user ?? auth()->user();
 @endphp
 
-@if($user && $user->avatar)
-    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" {{ $attributes->merge(['class' => "$sizeClasses rounded-full object-cover"]) }}>
+@if($user && $user->avatarUrl())
+    <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" referrerpolicy="no-referrer" {{ $attributes->merge(['class' => "$sizeClasses rounded-full object-cover"]) }}>
 @else
     <div {{ $attributes->merge(['class' => "$sizeClasses rounded-full bg-primary-container flex items-center justify-center text-on-primary"]) }}>
         <x-ui.icon name="person" :size="$iconSize" />

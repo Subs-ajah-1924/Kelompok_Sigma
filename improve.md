@@ -10,6 +10,18 @@ Dokumen ini adalah daftar improvement yang sudah dicek ke isi repo, bukan tebaka
 Pakai dokumen ini sebagai brief untuk coding agent. Kerjakan **satu fase per tugas**,
 jangan lompat fase, jangan tambah fitur di luar scope.
 
+## Implementasi P0 yang sudah dimulai
+
+- [x] OTP disimpan sebagai hash, akun tidak bisa login sebelum terverifikasi, dan
+  route OTP diberi throttle serta batas percobaan sesi.
+- [x] Import `Illuminate\Http\Request` pada pencarian task ditambahkan.
+- [x] `GroupPolicy` ditambahkan; operasi grup, anggota, task, dan pesan kolaborasi
+  mulai menggunakan policy.
+- [x] Pembuatan grup/task kolaborasi dibungkus database transaction, dan kode
+  undangan dicegah bentrok sebelum disimpan.
+- [ ] Tambahkan test kolaborasi lintas grup/anggota, test resend OTP, dan verifikasi
+  fitur dengan PHP serta PHPUnit bila runtime PHP tersedia.
+
 ---
 
 ## 1. Kondisi saat ini (sudah diverifikasi)

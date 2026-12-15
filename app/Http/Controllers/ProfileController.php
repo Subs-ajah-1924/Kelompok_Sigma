@@ -30,15 +30,17 @@ class ProfileController extends Controller
         $user = $request->user();
         $user->fill($request->validated());
 
+        $isLocalAvatar = $user->avatar && ! str_starts_with($user->avatar, 'http://') && ! str_starts_with($user->avatar, 'https://');
+
         if ($request->boolean('remove_avatar')) {
-            if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+            if ($isLocalAvatar && Storage::disk('public')->exists($user->avatar)) {
                 Storage::disk('public')->delete($user->avatar);
             }
             $user->avatar = null;
         }
 
         if ($request->hasFile('avatar')) {
-            if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+            if ($isLocalAvatar && Storage::disk('public')->exists($user->avatar)) {
                 Storage::disk('public')->delete($user->avatar);
             }
             $path = $request->file('avatar')->store('avatars', 'public');

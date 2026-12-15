@@ -26,7 +26,14 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        $recentTasks = $user->tasks()->with('course')->latest()->limit(5)->get();
+        $recentTasks = $user->tasks()->with('course')->latest()->limit(3)->get();
+
+        $completedTasks = $user->tasks()
+            ->with('course')
+            ->where('status', 'done')
+            ->latest('completed_at')
+            ->limit(4)
+            ->get();
 
         $recommendations = $user->tasks()
             ->with('course')
@@ -42,7 +49,7 @@ class DashboardController extends Controller
 
         return view('dashboard', compact(
             'totalTasks', 'todoCount', 'inProgressCount', 'doneCount', 'overdueCount',
-            'upcomingTasks', 'recentTasks', 'recommendations'
+            'upcomingTasks', 'recentTasks', 'recommendations', 'completedTasks'
         ));
     }
 }

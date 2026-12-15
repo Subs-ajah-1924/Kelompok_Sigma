@@ -40,6 +40,14 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        if (app()->environment('local')) {
+            $user->forceFill(['is_verified' => true])->save();
+            auth()->login($user);
+            $request->session()->regenerate();
+
+            return redirect()->route('dashboard');
+        }
+
         OtpController::sendOtp($user);
         $request->session()->put('otp_user_id', $user->id);
 

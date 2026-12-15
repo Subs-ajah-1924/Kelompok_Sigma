@@ -8,6 +8,7 @@ use App\Models\User;
 use App\TaskStatus;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -32,7 +33,7 @@ class CollaborationController extends Controller
 
     public function show(Request $request, Group $group): View
     {
-        $this->ensureMember($request, $group);
+        $this->authorize('view', $group);
         $group->load(['members', 'tasks.user']);
 
         return view('collaboration.show', compact('group'));
@@ -48,9 +49,18 @@ class CollaborationController extends Controller
             'deadline' => ['nullable', 'date'],
         ]);
         $data['owner_id'] = $request->user()->id;
-        $data['invite_code'] = strtoupper(Str::random(8));
-        $group = Group::create($data);
-        $group->members()->attach($request->user()->id, ['role' => 'owner']);
+
+        $group = DB::transaction(function () use ($data, $request) {
+            do {
+                $inviteCode = strtoupper(Str::random(8));
+            } while (Group::withTrashed()->where('invite_code', $inviteCode)->exists());
+
+            $data['invite_code'] = $inviteCode;
+            $group = Group::create($data);
+            $group->members()->attach($request->user()->id, ['role' => 'owner']);
+
+            return $group;
+        });
 
         return back()->with('success', 'Kelompok berhasil dibuat. Kode undangan: '.$group->invite_code);
     }
@@ -69,7 +79,7 @@ class CollaborationController extends Controller
 
     public function update(Request $request, Group $group): RedirectResponse
     {
-        $this->ensureOwner($request, $group);
+        $this->authorize('update', $group);
         $group->update($request->validate(['name' => ['required', 'string', 'max:100'], 'description' => ['nullable', 'string', 'max:1000'], 'course_name' => ['nullable', 'string', 'max:100'], 'project_name' => ['nullable', 'string', 'max:150'], 'deadline' => ['nullable', 'date']]));
 
         return back()->with('success', 'Informasi kelompok diperbarui.');
@@ -77,7 +87,7 @@ class CollaborationController extends Controller
 
     public function destroy(Request $request, Group $group): RedirectResponse
     {
-        $this->ensureOwner($request, $group);
+        $this->authorize('delete', $group);
         $group->delete();
 
         return back()->with('success', 'Kelompok berhasil dihapus.');
@@ -85,7 +95,7 @@ class CollaborationController extends Controller
 
     public function removeMember(Request $request, Group $group, User $user): RedirectResponse
     {
-        $this->ensureOwner($request, $group);
+        $this->authorize('removeMember', $group);
         abort_if($user->is($group->owner), 422, 'Ketua tidak dapat dikeluarkan.');
         $group->members()->detach($user);
 
@@ -102,7 +112,6 @@ class CollaborationController extends Controller
             'assignee_id' => ['nullable', 'integer', 'exists:users,id'],
             'attachments.*' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,jpg,jpeg,png', 'max:2048'],
         ]);
-
         $assignee = $group->members()->whereKey($data['assignee_id'] ?? $request->user()->id)->exists()
             ? ($data['assignee_id'] ?? $request->user()->id)
             : $request->user()->id;
@@ -134,7 +143,8 @@ class CollaborationController extends Controller
 
     public function updateTask(Request $request, Group $group, Task $task): RedirectResponse
     {
-        $this->ensureMember($request, $group);
+        $this->authorize('view', $group);
+        $this->authorize('updateTask', [$group, $task]);
         abort_unless($group->tasks()->whereKey($task)->exists(), 404);
 
         $data = $request->validate([
@@ -163,26 +173,17 @@ class CollaborationController extends Controller
 
     public function destroyTask(Request $request, Group $group, Task $task): RedirectResponse
     {
-        $this->ensureOwner($request, $group);
+        $this->authorize('deleteTask', $group);
         abort_unless($group->tasks()->whereKey($task)->exists(), 404);
         $task->delete();
 
         return back()->with('success', 'Tugas kelompok dihapus.');
     }
 
-    private function ensureMember(Request $request, Group $group): void
-    {
-        abort_unless($group->members()->whereKey($request->user()->id)->exists(), 403);
-    }
-
-    public function ensureOwner(Request $request, Group $group): void
-    {
-        abort_unless($group->owner_id === $request->user()->id, 403);
-    }
-
     public function showTask(Request $request, Group $group, Task $task): View
     {
-        $this->ensureMember($request, $group);
+        $this->authorize('view', $group);
+        $this->authorize('viewTask', [$group, $task]);
         abort_unless($group->tasks()->whereKey($task)->exists(), 404);
         $task->load(['user', 'messages.user']);
 
@@ -191,7 +192,7 @@ class CollaborationController extends Controller
 
     public function storeMessage(Request $request, Group $group): RedirectResponse
     {
-        $this->ensureMember($request, $group);
+        $this->authorize('message', $group);
         $data = $request->validate(['message' => ['required', 'string', 'max:2000']]);
         $group->messages()->create([
             'user_id' => $request->user()->id,
@@ -203,8 +204,7 @@ class CollaborationController extends Controller
 
     public function storeComment(Request $request, Group $group, Task $task): RedirectResponse
     {
-        $this->ensureMember($request, $group);
-        abort_unless($group->tasks()->whereKey($task)->exists(), 404);
+        $this->authorize('viewTask', [$group, $task]);
         $data = $request->validate(['message' => ['required', 'string', 'max:2000']]);
         $task->messages()->create([
             'group_id' => $group->id,

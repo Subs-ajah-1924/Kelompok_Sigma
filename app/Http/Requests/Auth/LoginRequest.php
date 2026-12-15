@@ -22,6 +22,18 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * Normalize email input before validation and authentication.
+     */
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('email'))) {
+            $this->merge([
+                'email' => Str::lower(trim($this->input('email'))),
+            ]);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -35,6 +47,20 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * Get custom validation messages for login fields.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Password wajib diisi.',
+        ];
+    }
+
+    /**
      * Attempt to authenticate the request's credentials.
      *
      * @throws ValidationException
@@ -43,13 +69,25 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $user = User::where('email', $this->email)->first();
-
-        if (! $user || ! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => 'Email atau password salah.',
+            ]);
+        }
+
+        /** @var User|null $user */
+        $user = Auth::user();
+
+        if ($user && ! app()->environment('local') && ! $user->is_verified) {
+            $userId = $user->id;
+            Auth::logout();
+            RateLimiter::clear($this->throttleKey());
+            $this->session()->put('otp_user_id', $userId);
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun belum diverifikasi. Silakan selesaikan verifikasi OTP.',
             ]);
         }
 

@@ -12,12 +12,12 @@ class LayoutComposer
             ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard'],
             ['route' => 'tasks.index', 'label' => 'Tugas', 'icon' => 'task_alt'],
             ['route' => 'kanban.index', 'label' => 'Kanban', 'icon' => 'view_kanban'],
-            ['route' => 'calendar.index', 'label' => 'Kalender', 'icon' => 'calendar_month'],
-            ['route' => 'courses.index', 'label' => 'Mata Kuliah', 'icon' => 'auto_stories'],
             ['route' => 'collaboration.index', 'label' => 'Kolaborasi', 'icon' => 'groups'],
         ];
 
         $toolItems = [
+            ['route' => 'calendar.index', 'label' => 'Kalender', 'icon' => 'calendar_month'],
+            ['route' => 'courses.index', 'label' => 'Mata Kuliah', 'icon' => 'auto_stories'],
             ['route' => 'statistics.index', 'label' => 'Statistik', 'icon' => 'bar_chart'],
         ];
 

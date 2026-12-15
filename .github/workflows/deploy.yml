@@ -11,6 +11,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check out application
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Package frontend assets
+        run: tar -czf vite-build.tar.gz -C public/build .
+
+      - name: Upload frontend assets to Azure VM
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.AZURE_HOST }}
+          username: ${{ secrets.AZURE_USER }}
+          key: ${{ secrets.AZURE_SSH_KEY }}
+          port: 22
+          source: vite-build.tar.gz
+          target: /tmp
+
       - name: Deploy to Azure VM
         uses: appleboy/ssh-action@v1
         with:
@@ -22,6 +50,10 @@ jobs:
             set -e
             cd /var/www/taskuy
             git pull --ff-only origin main
+            rm -rf public/build
+            mkdir -p public/build
+            tar -xzf /tmp/vite-build.tar.gz -C public/build
+            rm -f /tmp/vite-build.tar.gz
             COMPOSER_MEMORY_LIMIT=-1 composer install --no-dev --optimize-autoloader --no-interaction
             php artisan migrate --force
             php artisan optimize:clear

@@ -9,14 +9,16 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered(): void
+    public function test_registration_screen_can_be_rendered_with_google_option(): void
     {
         $response = $this->get('/register');
 
         $response->assertStatus(200);
+        $response->assertSee('Daftar dengan Google');
+        $response->assertSee(route('auth.google.redirect'), false);
     }
 
-    public function test_new_users_can_register(): void
+    public function test_manual_post_registration_is_disabled(): void
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
@@ -25,6 +27,7 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $response->assertRedirect(route('otp.show', absolute: false));
+        $response->assertStatus(405);
+        $this->assertGuest();
     }
 }

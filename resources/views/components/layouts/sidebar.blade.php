@@ -16,7 +16,7 @@
 
         @if(isset($toolItems) && count($toolItems) > 0)
             <div class="pt-2">
-                <p class="px-3 font-label-sm text-label-sm text-outline-variant dark:text-slate-500 font-semibold tracking-wider uppercase mb-2">TOOLS</p>
+                <p class="px-3 font-label-sm text-label-sm text-outline-variant dark:text-slate-500 font-semibold tracking-wider uppercase mb-2">AKADEMIK</p>
                 <nav class="flex flex-col gap-1" role="navigation" aria-label="Tools navigation">
                     @foreach($toolItems as $tool)
                         <x-layouts.sidebar-nav-item 
@@ -33,9 +33,12 @@
     <div class="flex flex-col gap-3 pt-6 pb-4">
         <x-layouts.sidebar-theme-toggle />
 
-        <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-outline-variant dark:text-slate-400 hover:bg-surface-container-highest/10 dark:hover:bg-slate-800/60 hover:text-inverse-on-surface dark:hover:text-slate-100 transition-all">
-            <x-ui.icon name="person" size="20" />
-            <span>Profil</span>
+        <a href="{{ route('profile.edit') }}" class="flex min-w-0 items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5 transition-colors hover:bg-white/15">
+            <x-ui.avatar :user="auth()->user()" size="md" class="shrink-0" />
+            <span class="min-w-0">
+                <span class="block truncate font-label-lg text-label-lg font-semibold text-inverse-on-surface">{{ auth()->user()->name }}</span>
+                <span class="block truncate font-body-sm text-body-sm text-outline-variant">{{ auth()->user()->email }}</span>
+            </span>
         </a>
 
         <button 
