@@ -7,7 +7,7 @@
                 ->count();
         @endphp
 
-        <div class="flex flex-wrap items-center justify-between gap-5 border-b border-outline-variant/50 pb-5">
+        <div class="-mt-12 flex flex-wrap items-center justify-between gap-5 border-b border-outline-variant/50 pb-5 lg:mt-0">
             <div class="flex min-w-0 items-center gap-3">
                 <button
                     type="button"
@@ -32,14 +32,14 @@
                     <x-features.search-bar />
                 </div>
 
-                <a href="{{ route('notifications.index') }}" class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition hover:bg-surface-container hover:text-primary" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
+                <a href="{{ route('notifications.index') }}" class="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition hover:bg-surface-container hover:text-primary lg:inline-flex" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
                     <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
                     @if ($unreadNotificationCount > 0)
                         <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-error" aria-hidden="true"></span>
                     @endif
                 </a>
 
-                <a href="{{ route('profile.edit') }}" class="inline-flex min-w-0 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container sm:gap-2.5 sm:pr-4">
+                <a href="{{ route('profile.edit') }}" class="hidden min-w-0 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container sm:gap-2.5 sm:pr-4 lg:inline-flex">
                     <x-ui.avatar :user="auth()->user()" size="sm" class="shrink-0" />
                     <span class="max-w-28 truncate font-label-md text-label-md font-semibold text-on-surface">{{ auth()->user()->name }}</span>
                 </a>
@@ -67,20 +67,23 @@
 
         <main class="grid grid-cols-1 items-start gap-6 xl:grid-cols-12" aria-label="Ringkasan dashboard">
             <div class="flex min-w-0 flex-col gap-6 xl:col-span-8">
-                <section class="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3" aria-label="Ringkasan tugas">
+                <section class="grid grid-cols-3 items-stretch gap-2 sm:gap-4" aria-label="Ringkasan tugas">
                     @foreach ([
-                        ['label' => 'Tugas Selesai', 'value' => $doneCount, 'hint' => 'Sudah diselesaikan', 'icon' => 'check_circle', 'styles' => 'border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100', 'icon_styles' => 'text-emerald-700 dark:text-emerald-300'],
-                        ['label' => 'Sedang Dikerjakan', 'value' => $inProgressCount, 'hint' => 'Dalam proses', 'icon' => 'autorenew', 'styles' => 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100', 'icon_styles' => 'text-amber-700 dark:text-amber-300'],
-                        ['label' => 'Belum Dimulai', 'value' => $todoCount, 'hint' => 'Menunggu dikerjakan', 'icon' => 'assignment', 'styles' => 'border-rose-200 bg-rose-50 text-rose-950 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-100', 'icon_styles' => 'text-rose-700 dark:text-rose-300'],
+                        ['key' => 'todo', 'label' => 'Belum Dimulai', 'short_label' => 'To Do', 'value' => $todoCount, 'hint' => 'Menunggu dikerjakan', 'icon' => 'assignment', 'mobile_order' => 'order-1 sm:order-none', 'mobile_styles' => 'border-rose-200 bg-rose-100 text-rose-900 dark:border-rose-800 dark:bg-rose-900/40 dark:text-rose-100', 'desktop_styles' => 'sm:border-rose-200 sm:bg-rose-50 sm:text-rose-950 sm:dark:border-rose-900 sm:dark:bg-rose-950/40 sm:dark:text-rose-100', 'icon_styles' => 'text-rose-700 sm:text-rose-700 sm:dark:text-rose-300'],
+                        ['key' => 'in_progress', 'label' => 'Sedang Dikerjakan', 'short_label' => 'Proses', 'value' => $inProgressCount, 'hint' => 'Dalam proses', 'icon' => 'autorenew', 'mobile_order' => 'order-2 sm:order-none', 'mobile_styles' => 'border-amber-200 bg-amber-100 text-amber-950 dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-100', 'desktop_styles' => 'sm:border-amber-200 sm:bg-amber-50 sm:text-amber-950 sm:dark:border-amber-900 sm:dark:bg-amber-950/40 sm:dark:text-amber-100', 'icon_styles' => 'text-amber-700 sm:text-amber-700 sm:dark:text-amber-300'],
+                        ['key' => 'done', 'label' => 'Tugas Selesai', 'short_label' => 'Selesai', 'value' => $doneCount, 'hint' => 'Sudah diselesaikan', 'icon' => 'check_circle', 'mobile_order' => 'order-3 sm:order-none', 'mobile_styles' => 'border-emerald-200 bg-emerald-100 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-100', 'desktop_styles' => 'sm:border-emerald-200 sm:bg-emerald-50 sm:text-emerald-950 sm:dark:border-emerald-900 sm:dark:bg-emerald-950/40 sm:dark:text-emerald-100', 'icon_styles' => 'text-emerald-700 sm:text-emerald-700 sm:dark:text-emerald-300'],
                     ] as $card)
-                        <article class="flex h-full flex-col justify-between gap-5 rounded-2xl border p-5 {{ $card['styles'] }}">
+                        <article class="{{ $card['mobile_order'] }} flex aspect-square min-w-0 h-full flex-col justify-between gap-2 rounded-none border p-3 {{ $card['mobile_styles'] }} sm:aspect-auto sm:gap-5 sm:rounded-2xl sm:p-5 {{ $card['desktop_styles'] }}">
                             <div class="flex items-center justify-between gap-3">
-                                <h2 class="font-title-md text-title-md font-semibold">{{ $card['label'] }}</h2>
+                                <h2 class="min-w-0 font-label-sm text-label-sm font-semibold sm:font-title-md sm:text-title-md">
+                                    <span class="sm:hidden">{{ $card['short_label'] }}</span>
+                                    <span class="hidden sm:inline">{{ $card['label'] }}</span>
+                                </h2>
                                 <span class="material-symbols-outlined {{ $card['icon_styles'] }}" aria-hidden="true">{{ $card['icon'] }}</span>
                             </div>
                             <div class="flex items-end justify-between gap-3">
-                                <span class="font-display-lg text-display-lg font-bold tabular-nums">{{ $card['value'] }}</span>
-                                <span class="pb-1 text-right font-label-sm text-label-sm opacity-80">{{ $card['hint'] }}</span>
+                                <span class="text-2xl font-bold tabular-nums sm:font-display-lg sm:text-display-lg">{{ $card['value'] }}</span>
+                                <span class="hidden pb-1 text-right font-label-sm text-label-sm opacity-80 sm:block">{{ $card['hint'] }}</span>
                             </div>
                         </article>
                     @endforeach
