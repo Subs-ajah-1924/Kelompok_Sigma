@@ -55,6 +55,11 @@ class Task extends Model
         return $this->hasMany(GroupMessage::class);
     }
 
+    public function attachments()
+    {
+        return $this->hasMany(TaskAttachment::class);
+    }
+
     // Query Scopes
     public function scopeOwnedBy(Builder $query, User $user): Builder
     {

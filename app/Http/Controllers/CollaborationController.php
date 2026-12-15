@@ -104,25 +104,41 @@ class CollaborationController extends Controller
 
     public function storeTask(Request $request, Group $group): RedirectResponse
     {
-        $this->authorize('createTask', $group);
-        $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['nullable', 'string', 'max:2000'], 'deadline' => ['required', 'date'], 'assignee_id' => ['nullable', 'integer', 'exists:users,id']]);
+        $this->ensureMember($request, $group);
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'deadline' => ['required', 'date'],
+            'assignee_id' => ['nullable', 'integer', 'exists:users,id'],
+            'attachments.*' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,jpg,jpeg,png', 'max:2048'],
+        ]);
         $assignee = $group->members()->whereKey($data['assignee_id'] ?? $request->user()->id)->exists()
             ? ($data['assignee_id'] ?? $request->user()->id)
             : $request->user()->id;
 
-        DB::transaction(function () use ($group, $data, $assignee) {
-            $task = Task::create([
-                'user_id' => $assignee,
-                'title' => $data['title'],
-                'description' => $data['description'] ?? null,
-                'deadline' => $data['deadline'],
-                'difficulty' => 'sedang',
-                'status' => TaskStatus::Todo,
-            ]);
-            $group->tasks()->attach($task);
-        });
+        $task = Task::create([
+            'user_id' => $assignee,
+            'title' => $data['title'],
+            'description' => $data['description'] ?? null,
+            'deadline' => $data['deadline'],
+            'difficulty' => 'sedang',
+            'status' => TaskStatus::Todo,
+        ]);
+        $group->tasks()->attach($task);
 
-        return back()->with('success', 'Tugas kelompok dibuat.');
+        if ($request->hasFile('attachments')) {
+            foreach ($request->file('attachments') as $file) {
+                $path = $file->store('task-attachments', 'public');
+                $task->attachments()->create([
+                    'file_name' => $file->getClientOriginalName(),
+                    'file_path' => $path,
+                    'mime_type' => $file->getMimeType(),
+                    'file_size' => $file->getSize(),
+                ]);
+            }
+        }
+
+        return back()->with('success', 'Tugas kelompok dibuat dengan lampiran.');
     }
 
     public function updateTask(Request $request, Group $group, Task $task): RedirectResponse

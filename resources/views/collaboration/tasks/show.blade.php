@@ -23,6 +23,30 @@
         </section>
         <aside class="space-y-5">
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
+                <h2 class="font-bold text-on-surface mb-4">Lampiran</h2>
+                <div class="space-y-3">
+                    @forelse($task->attachments as $file)
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-outline-variant/30">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <span class="material-symbols-outlined text-primary">description</span>
+                                <span class="text-sm truncate">{{ $file->file_name }}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <a href="{{ route('tasks.attachments.download', [$group, $task, $file]) }}" class="text-primary hover:text-primary/80"><span class="material-symbols-outlined text-[18px]">download</span></a>
+                                <form method="POST" action="{{ route('tasks.attachments.destroy', [$group, $task, $file]) }}" onsubmit="return confirm('Hapus lampiran ini?')">@csrf @method('DELETE')<button class="text-error hover:text-error/80"><span class="material-symbols-outlined text-[18px]">delete</span></button></form>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-sm text-on-surface-variant text-center py-4">Belum ada lampiran.</p>
+                    @endforelse
+                </div>
+                <form method="POST" action="{{ route('tasks.attachments.store', [$group, $task]) }}" enctype="multipart/form-data" class="mt-4 border-t pt-4">
+                    @csrf
+                    <input type="file" name="attachments[]" multiple required class="text-sm w-full block file:mr-4 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-primary/90">
+                    <button class="mt-3 w-full rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white">Upload Lampiran</button>
+                </form>
+            </section>
+            <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
                 <h2 class="font-bold text-on-surface">Status</h2>
                 @if ($task->user_id === auth()->id() || $group->owner_id === auth()->id())
                     <form method="POST" action="{{ route('collaboration.tasks.update', [$group, $task]) }}" class="mt-4 flex flex-col gap-3">@csrf @method('PATCH')

@@ -9,6 +9,7 @@ use App\Http\Controllers\KanbanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\TaskAttachmentController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskReadController;
 use App\Http\Controllers\ThemeController;
@@ -41,7 +42,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/collaboration/{group}/tasks', [CollaborationController::class, 'storeTask'])->name('collaboration.tasks.store');
     Route::get('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'showTask'])->name('collaboration.tasks.show');
     Route::post('/collaboration/{group}/messages', [CollaborationController::class, 'storeMessage'])->name('collaboration.messages.store');
-    Route::post('/collaboration/{group}/tasks/{task}/comments', [CollaborationController::class, 'storeComment'])->name('collaboration.tasks.comments.store');
+    Route::post('/collaboration/{group}/tasks/{task}/attachments', [TaskAttachmentController::class, 'store'])->name('tasks.attachments.store');
+    Route::delete('/collaboration/{group}/tasks/{task}/attachments/{attachment}', [TaskAttachmentController::class, 'destroy'])->name('tasks.attachments.destroy');
+    Route::get('/collaboration/{group}/tasks/{task}/attachments/{attachment}/download', [TaskAttachmentController::class, 'download'])->name('tasks.attachments.download');
+
     Route::patch('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'updateTask'])->name('collaboration.tasks.update');
     Route::delete('/collaboration/{group}/tasks/{task}', [CollaborationController::class, 'destroyTask'])->name('collaboration.tasks.destroy');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');

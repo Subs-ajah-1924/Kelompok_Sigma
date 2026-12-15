@@ -32,12 +32,9 @@
                     <x-features.search-bar />
                 </div>
 
-                <a href="{{ route('notifications.index') }}" class="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition hover:bg-surface-container hover:text-primary lg:inline-flex" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
-                    <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
-                    @if ($unreadNotificationCount > 0)
-                        <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-error" aria-hidden="true"></span>
-                    @endif
-                </a>
+                <div class="hidden lg:block">
+                    <x-features.notification-dropdown />
+                </div>
 
                 <a href="{{ route('profile.edit') }}" class="hidden min-w-0 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container sm:gap-2.5 sm:pr-4 lg:inline-flex">
                     <x-ui.avatar :user="auth()->user()" size="sm" class="shrink-0" />
