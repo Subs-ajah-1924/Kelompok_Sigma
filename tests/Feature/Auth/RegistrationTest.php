@@ -18,7 +18,7 @@ class RegistrationTest extends TestCase
         $response->assertSee(route('auth.google.redirect'), false);
     }
 
-    public function test_manual_post_registration_is_disabled(): void
+    public function test_manual_post_registration_creates_an_account(): void
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
@@ -27,7 +27,11 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $response->assertStatus(405);
+        $response->assertRedirect(route('otp.show'));
         $this->assertGuest();
+        $this->assertDatabaseHas('users', [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
     }
 }
