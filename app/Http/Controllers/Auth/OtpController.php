@@ -43,11 +43,13 @@ class OtpController extends Controller
 
         $user->update([
             'is_verified' => true,
+            'email_verified_at' => $user->email_verified_at ?? now(),
             'otp_code' => null,
             'otp_expires_at' => null,
         ]);
 
         auth()->login($user);
+        $request->session()->regenerate();
         $request->session()->forget(['otp_user_id', 'otp_attempts']);
 
         return redirect()->route('dashboard');
