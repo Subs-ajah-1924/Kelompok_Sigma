@@ -1,8 +1,8 @@
-<svg {{ $attributes->merge(['viewBox' => '240 240 720 720', 'fill' => 'none', 'role' => 'img', 'aria-label' => 'TasKuy']) }} xmlns="http://www.w3.org/2000/svg">
+<svg {{ $attributes->merge(['viewBox' => '240 240 720 720', 'fill' => 'none', 'role' => 'img', 'aria-label' => 'TasKuy', 'class' => 'overflow-hidden bg-transparent']) }} xmlns="http://www.w3.org/2000/svg">
     <defs>
         <linearGradient id="brand-mark-shine" x1="282" y1="257" x2="689" y2="624" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#766CF1" stop-opacity=".78" />
-            <stop offset="1" stop-color="#766CF1" stop-opacity=".28" />
+            <stop stop-color="rgb(var(--color-primary))" stop-opacity=".78" />
+            <stop offset="1" stop-color="rgb(var(--color-primary))" stop-opacity=".28" />
         </linearGradient>
         <clipPath id="brand-mark-tile-clip">
             <rect x="240" y="240" width="720" height="720" rx="180" />
