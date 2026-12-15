@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
@@ -36,5 +37,17 @@ class UserController extends Controller
         $user->update(['is_active' => ! $user->is_active]);
 
         return back()->with('success', $user->is_active ? 'Akun berhasil diaktifkan.' : 'Akun berhasil dinonaktifkan.');
+    }
+
+    public function destroy(User $user): RedirectResponse
+    {
+        abort_if($user->is_admin, 422, 'Akun admin tidak dapat dihapus dari panel ini.');
+
+        DB::transaction(function () use ($user): void {
+            $user->groups()->detach();
+            $user->delete();
+        });
+
+        return back()->with('success', 'Akun pengguna berhasil dihapus.');
     }
 }
