@@ -36,10 +36,9 @@
                     <x-features.notification-dropdown />
                 </div>
 
-                <a href="{{ route('profile.edit') }}" class="hidden min-w-0 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container sm:gap-2.5 sm:pr-4 lg:inline-flex">
-                    <x-ui.avatar :user="auth()->user()" size="sm" class="shrink-0" />
-                    <span class="max-w-28 truncate font-label-md text-label-md font-semibold text-on-surface">{{ auth()->user()->name }}</span>
-                </a>
+                <div class="hidden lg:block">
+                    <x-features.profile-dropdown />
+                </div>
             </div>
         </div>
     </x-slot>
