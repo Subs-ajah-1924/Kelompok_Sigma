@@ -103,5 +103,30 @@ class AuthenticationTest extends TestCase
 
         $response->assertSessionHasErrors('email');
         $this->assertGuest();
+        $this->assertSame($user->id, session('otp_user_id'));
+    }
+
+    public function test_users_can_authenticate_with_uppercase_and_trimmed_email(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'mahasiswa@example.com',
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => '  Mahasiswa@Example.COM  ',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_user_otp_code_is_hidden_from_serialization(): void
+    {
+        $user = User::factory()->unverified()->create([
+            'otp_code' => 'hashed-otp-value',
+        ]);
+
+        $this->assertArrayNotHasKey('otp_code', $user->toArray());
     }
 }

@@ -51,7 +51,7 @@
             </div>
         </section>
         <aside class="space-y-5">
-            <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm"><h2 class="font-bold text-on-surface">Anggota ({{ $group->members->count() }})</h2><div class="mt-4 space-y-3">@foreach ($group->members as $member)<div class="flex items-center gap-3"><div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 font-bold text-primary">@if ($member->avatar)<img src="{{ asset('storage/'.$member->avatar) }}" alt="Foto profil {{ $member->name }}" class="h-full w-full object-cover">@else<div class="flex h-full w-full items-center justify-center">{{ strtoupper(substr($member->name, 0, 1)) }}</div>@endif</div><div class="min-w-0"><p class="truncate text-sm font-semibold text-on-surface">{{ $member->name }}</p><p class="text-xs text-on-surface-variant">{{ $member->pivot->role === 'owner' ? 'Ketua' : 'Anggota' }}</p></div></div>@endforeach</div></section>
+            <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm"><h2 class="font-bold text-on-surface">Anggota ({{ $group->members->count() }})</h2><div class="mt-4 space-y-3">@foreach ($group->members as $member)<div class="flex items-center gap-3"><div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 font-bold text-primary">@if ($member->avatarUrl())<img src="{{ $member->avatarUrl() }}" alt="Foto profil {{ $member->name }}" referrerpolicy="no-referrer" class="h-full w-full object-cover">@else<div class="flex h-full w-full items-center justify-center">{{ strtoupper(substr($member->name, 0, 1)) }}</div>@endif</div><div class="min-w-0"><p class="truncate text-sm font-semibold text-on-surface">{{ $member->name }}</p><p class="text-xs text-on-surface-variant">{{ $member->pivot->role === 'owner' ? 'Ketua' : 'Anggota' }}</p></div></div>@endforeach</div></section>
             <section class="rounded-2xl bg-primary p-5 text-white shadow-sm"><p class="text-xs font-semibold uppercase tracking-wider text-white/70">Progress</p><p class="mt-1 text-3xl font-bold">{{ $total ? round($done / $total * 100) : 0 }}%</p><div class="mt-4 h-2 rounded-full bg-white/20"><div class="h-full rounded-full bg-white" style="width: {{ $total ? round($done / $total * 100) : 0 }}%"></div></div></section>
             <section class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
@@ -68,8 +68,8 @@
                             <div class="flex gap-2 items-end {{ $message->user_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
                                 @if ($message->user_id !== auth()->id())
                                     <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
-                                        @if ($message->user->avatar)
-                                            <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
+                                        @if ($message->user->avatarUrl())
+                                            <img src="{{ $message->user->avatarUrl() }}" referrerpolicy="no-referrer" class="h-full w-full object-cover">
                                         @else
                                             {{ strtoupper(substr($message->user->name, 0, 1)) }}
                                         @endif
@@ -88,8 +88,8 @@
                                 
                                 @if ($message->user_id === auth()->id())
                                     <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shadow-sm">
-                                        @if ($message->user->avatar)
-                                            <img src="{{ asset('storage/'.$message->user->avatar) }}" class="h-full w-full object-cover">
+                                        @if ($message->user->avatarUrl())
+                                            <img src="{{ $message->user->avatarUrl() }}" referrerpolicy="no-referrer" class="h-full w-full object-cover">
                                         @else
                                             {{ strtoupper(substr($message->user->name, 0, 1)) }}
                                         @endif

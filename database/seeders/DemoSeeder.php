@@ -19,6 +19,8 @@ class DemoSeeder extends Seeder
             [
                 'name' => 'Test User',
                 'password' => bcrypt('password'),
+                'is_verified' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -32,6 +34,8 @@ class DemoSeeder extends Seeder
             [
                 'name' => 'Demo User 2',
                 'password' => bcrypt('password'),
+                'is_verified' => true,
+                'email_verified_at' => now(),
             ]
         );
 
