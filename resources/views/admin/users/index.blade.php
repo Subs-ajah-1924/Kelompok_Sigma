@@ -103,11 +103,18 @@
 
                         @if (! $user->is_admin)
                             <div class="flex flex-wrap gap-2 lg:justify-end">
-                                <form method="POST" action="{{ route('admin.users.toggle-active', $user) }}">
+                                <form method="POST" action="{{ route('admin.users.toggle-active', $user) }}" onsubmit="return confirm('{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }} akun {{ addslashes($user->name) }}?');">
                                     @csrf @method('PATCH')
                                     <button type="submit" class="inline-flex h-10 items-center gap-2 rounded-xl border px-3.5 text-sm font-bold transition {{ $user->is_active ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-emerald-200 text-emerald-600 hover:bg-emerald-50' }}">
                                         <span class="material-symbols-outlined text-[18px]">{{ $user->is_active ? 'person_off' : 'person_check' }}</span>
                                         {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                    </button>
+                                </form>
+                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus akun {{ addslashes($user->name) }} secara permanen? Data akun dan aktivitas terkait akan dihapus.');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="inline-flex h-10 items-center gap-2 rounded-xl border border-red-200 px-3.5 text-sm font-bold text-red-600 transition hover:bg-red-50">
+                                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                                        Hapus Akun
                                     </button>
                                 </form>
                             </div>
