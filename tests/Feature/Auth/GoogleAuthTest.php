@@ -114,13 +114,6 @@ class GoogleAuthTest extends TestCase
 
         $response = $this->get(route('auth.google.callback'));
 
-        $response->assertRedirect(route('auth.google.password'));
-        $this->assertGuest();
-
-        $response = $this->post(route('auth.google.password'), [
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
-        ]);
         $response->assertRedirect(route('dashboard', absolute: false));
         $this->assertAuthenticatedAs($existing);
 
