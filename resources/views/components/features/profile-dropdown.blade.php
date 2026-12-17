@@ -19,7 +19,7 @@
         x-show="profileOpen" 
         @click.away="profileOpen = false" 
         id="profile-dropdown"
-        class="absolute right-0 mt-2 w-64 bg-surface-container-lowest rounded-2xl shadow-xl border border-surface-container-high z-dropdown p-4 flex flex-col items-center text-center gap-2" 
+        class="absolute right-0 mt-2 w-[min(16rem,calc(100vw-1rem))] max-w-[calc(100vw-1rem)] rounded-2xl border border-surface-container-high bg-surface-container-lowest p-3 shadow-xl z-dropdown flex flex-col items-center gap-2 text-center lg:w-64 lg:p-4" 
         style="display:none;"
         role="menu"
         aria-label="Profile menu">
