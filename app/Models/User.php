@@ -67,6 +67,11 @@ class User extends Authenticatable
         return asset('storage/'.$this->avatar);
     }
 
+    public function supportTickets(): HasMany
+    {
+        return $this->hasMany(SupportTicket::class);
+    }
+
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class);

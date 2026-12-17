@@ -48,6 +48,7 @@
             <x-layouts.sidebar 
                 :items="$navItems" 
                 :toolItems="$toolItems"
+                 :supportItems="$supportItems"
                 x-show="desktop.sidebarExpanded" 
                 x-transition:enter="transition ease-out duration-300" 
                 x-transition:enter-start="-translate-x-full" 
@@ -58,11 +59,15 @@
                 class="hidden lg:flex" />
 
             <!-- Mobile Navigation -->
-            <x-layouts.mobile-nav :items="$navItems" :toolItems="$toolItems" />
+            <x-layouts.mobile-nav :items="$navItems" :toolItems="$toolItems"
+                 :supportItems="$supportItems" :toolGroupLabel="$toolGroupLabel" />
 
             <!-- Bottom Navigation -->
             @php
-                $bottomNavItems = [
+                $bottomNavItems = auth()->user()->is_admin ? [
+                    ['route' => 'admin.dashboard', 'label' => 'Home', 'icon' => 'home'],
+                    ['route' => 'admin.users.index', 'label' => 'Kelola User', 'icon' => 'admin_panel_settings'],
+                ] : [
                     ['route' => 'dashboard', 'label' => 'Home', 'icon' => 'home'],
                     ['route' => 'tasks.index', 'label' => 'Tugas', 'icon' => 'task_alt'],
                     ['route' => 'kanban.index', 'label' => 'Kanban', 'icon' => 'view_kanban'],
