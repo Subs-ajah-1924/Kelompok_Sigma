@@ -9,6 +9,13 @@ class NotificationController extends Controller
 {
     public function index(): View
     {
+        if (auth()->user()->is_admin) {
+            return view('notifications.index', [
+                'adminTickets' => \App\Models\SupportTicket::with('user')->latest()->paginate(20),
+                'isAdmin' => true,
+            ]);
+        }
+
         $now = now();
 
         $tasks = auth()->user()->tasks()

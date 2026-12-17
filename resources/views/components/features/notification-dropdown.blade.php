@@ -1,6 +1,10 @@
 @php
-    $unreadCount = auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count();
-    $newTasks = auth()->user()->tasks()->with('course')->where('status', '!=', 'done')->where('is_read', false)->latest()->limit(5)->get();
+    $isAdmin = auth()->user()->is_admin;
+    $unreadCount = $isAdmin
+        ? \App\Models\SupportTicket::where('status', 'baru')->whereNull('admin_read_at')->count()
+        : auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count();
+    $newTasks = $isAdmin ? collect() : auth()->user()->tasks()->with('course')->where('status', '!=', 'done')->where('is_read', false)->latest()->limit(5)->get();
+    $newSupportTickets = $isAdmin ? \App\Models\SupportTicket::with('user')->where('status', 'baru')->whereNull('admin_read_at')->latest()->limit(5)->get() : collect();
 @endphp
 
 <div x-data="{ open: false }" class="relative">
@@ -28,6 +32,13 @@
         aria-label="Notifications menu">
         <h3 class="font-title-lg text-title-lg text-on-surface mb-3">Notifikasi</h3>
         <div class="flex flex-col gap-2.5">
+            @if($isAdmin)
+                @forelse($newSupportTickets as $ticket)
+                    <a href="{{ route('admin.support.index') }}" class="block rounded-xl bg-surface-container-low p-3 transition-colors hover:bg-surface-container" role="menuitem"><p class="text-sm leading-snug text-on-surface"><span class="font-bold text-primary">Laporan Bantuan Baru!</span><br>{{ $ticket->subject }}<span class="mt-1 block text-xs font-medium text-outline">Dari: {{ $ticket->user->name }}</span></p></a>
+                @empty
+                    <p class="p-2 text-sm text-on-surface-variant">Tidak ada laporan bantuan baru.</p>
+                @endforelse
+            @else
             @forelse($newTasks as $task)
                 <form method="POST" action="{{ route('tasks.markAsRead', $task) }}" class="block">
                     @csrf
@@ -44,7 +55,14 @@
             @empty
                 <p class="text-sm text-on-surface-variant p-2">Tidak ada tugas baru.</p>
             @endforelse
+            @endif
         </div>
+        @if($isAdmin && $newSupportTickets->isNotEmpty())
+            <form method="POST" action="{{ route('admin.support.read') }}" class="mt-3">
+                @csrf
+                <button type="submit" class="w-full rounded-xl bg-primary-container/10 px-3 py-2 text-sm font-semibold text-primary transition hover:bg-primary-container/20">Tandai telah dibaca</button>
+            </form>
+        @endif
         <div class="mt-3 pt-2.5 border-t border-surface-container-high">
             <a href="{{ route('notifications.index') }}" class="block text-left text-sm text-primary font-semibold hover:underline">Lihat Semua</a>
         </div>

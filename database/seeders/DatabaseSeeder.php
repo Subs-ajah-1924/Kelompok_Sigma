@@ -9,7 +9,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(DemoSeeder::class);
+        $this->call([
+            DemoSeeder::class,
+            FaqSeeder::class,
+        ]);
 
         User::updateOrCreate(
             ['email' => 'admin@taskuy.test'],

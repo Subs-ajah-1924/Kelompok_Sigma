@@ -1,15 +1,20 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ManagementController;
+use App\Http\Controllers\Admin\SupportTicketController as AdminSupportTicketController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CollaborationController;
+use App\Http\Controllers\ContentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KanbanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\SupportController;
 use App\Http\Controllers\TaskAttachmentController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskReadController;
@@ -21,7 +26,16 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/support', [AdminSupportTicketController::class, 'index'])->name('support.index');
+    Route::post('/support/read', [AdminSupportTicketController::class, 'markRead'])->name('support.read');
+    Route::patch('/support/{supportTicket}', [AdminSupportTicketController::class, 'update'])->name('support.update');
+    Route::get('/activity', [ManagementController::class, 'activity'])->name('activity');
+    Route::get('/content', [ManagementController::class, 'content'])->name('content');
+    Route::post('/content/faqs', [ManagementController::class, 'storeFaq'])->name('content.faqs.store');
+    Route::get('/logs', [ManagementController::class, 'logs'])->name('logs');
+    Route::get('/security', [ManagementController::class, 'security'])->name('security');
     Route::put('/users/{user}/password', [AdminUserController::class, 'resetPassword'])->name('users.password');
     Route::patch('/users/{user}/toggle-active', [AdminUserController::class, 'toggleActive'])->name('users.toggle-active');
     Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
@@ -62,6 +76,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('agendas', AgendaController::class)
         ->only(['store', 'update', 'destroy']);
 
+    Route::get('/faq', [ContentController::class, 'faq'])->name('faq.index');
+    Route::get('/support', [SupportController::class, 'index'])->name('support.index');
+    Route::post('/support', [SupportController::class, 'store'])->name('support.store');
     Route::get('/notifications', [NotificationController::class, 'index'])
         ->name('notifications.index');
     Route::post('/notifications/{group}/done', [NotificationController::class, 'markGroupDone'])

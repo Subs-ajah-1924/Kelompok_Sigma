@@ -1,10 +1,9 @@
-@props(['items' => [], 'toolItems' => []])
+@props(['items' => [], 'toolItems' => [], 'supportItems' => [], 'toolGroupLabel' => 'AKADEMIK'])
 
 @php
-    $unreadNotificationCount = auth()->user()->tasks()
-        ->where('status', '!=', 'done')
-        ->where('is_read', false)
-        ->count();
+    $unreadNotificationCount = auth()->user()->is_admin
+        ? \App\Models\SupportTicket::where('status', 'baru')->count()
+        : auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count();
 @endphp
 
 <div class="lg:hidden fixed top-0 inset-x-0 z-mobile-header bg-surface-container-lowest border-b border-outline-variant/50 flex items-center justify-between px-4 h-header">
@@ -83,7 +82,7 @@
                 </a>
             @endforeach
             @if(count($toolItems) > 0)
-                <p class="px-3 pb-1 pt-3 font-label-sm text-label-sm text-on-surface-variant/70 font-semibold tracking-wider uppercase">Akademik</p>
+                <p class="px-3 pb-1 pt-3 font-label-sm text-label-sm text-on-surface-variant/70 font-semibold tracking-wider uppercase">{{ $toolGroupLabel }}</p>
                 @foreach($toolItems as $item)
                     @php($active = request()->routeIs($item['route'].'*'))
                     <a href="{{ route($item['route']) }}" @click="mobile.sidebarOpen = false" @class([
@@ -99,6 +98,13 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
                         @endif
                     </a>
+                @endforeach
+            @endif
+            @if(count($supportItems) > 0)
+                <p class="px-3 pb-1 pt-3 font-label-sm font-semibold tracking-wider text-label-sm text-on-surface-variant/70">Bantuan</p>
+                @foreach($supportItems as $item)
+                    @php($active = request()->routeIs($item['route'].'*'))
+                    <a href="{{ route($item['route']) }}" @click="mobile.sidebarOpen = false" @class(['flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors', 'bg-primary-container text-white font-semibold' => $active, 'text-on-surface-variant hover:bg-surface-container-low' => ! $active])><span class="flex items-center gap-3"><x-ui.icon :name="$item['icon']" size="20" /><span>{{ $item['label'] }}</span></span></a>
                 @endforeach
             @endif
         </nav>

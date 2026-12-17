@@ -8,28 +8,41 @@ class LayoutComposer
 {
     public function compose(View $view): void
     {
-        $navItems = [
+        $isAdmin = auth()->user()?->is_admin;
+        $navItems = $isAdmin ? [
+            ['route' => 'admin.dashboard', 'label' => 'Dashboard Admin', 'icon' => 'dashboard'],
+        ] : [
             ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard'],
             ['route' => 'tasks.index', 'label' => 'Tugas', 'icon' => 'task_alt'],
             ['route' => 'kanban.index', 'label' => 'Kanban', 'icon' => 'view_kanban'],
             ['route' => 'collaboration.index', 'label' => 'Kolaborasi', 'icon' => 'groups'],
         ];
-
-        $toolItems = [
+        $supportItems = $isAdmin ? [] : [
+            ['route' => 'faq.index', 'label' => 'Pusat Informasi', 'icon' => 'help'],
+            ['route' => 'support.index', 'label' => 'Pusat Bantuan', 'icon' => 'support_agent'],
+        ];
+        $toolItems = $isAdmin ? [
+            ['route' => 'admin.users.index', 'label' => 'Kelola User', 'icon' => 'admin_panel_settings'],
+            ['route' => 'admin.activity', 'label' => 'Aktivitas Pengguna', 'icon' => 'manage_search'],
+            ['route' => 'admin.content', 'label' => 'Konten Website', 'icon' => 'article'],
+            ['route' => 'admin.logs', 'label' => 'Log Aktivitas', 'icon' => 'history'],
+            ['route' => 'admin.security', 'label' => 'Keamanan', 'icon' => 'security'],
+            ['route' => 'admin.support.index', 'label' => 'Laporan Bantuan', 'icon' => 'support_agent'],
+        ] : [
             ['route' => 'calendar.index', 'label' => 'Kalender', 'icon' => 'calendar_month'],
             ['route' => 'courses.index', 'label' => 'Mata Kuliah', 'icon' => 'auto_stories'],
             ['route' => 'statistics.index', 'label' => 'Statistik', 'icon' => 'bar_chart'],
         ];
 
-        if (auth()->user()?->is_admin) {
-            $toolItems[] = ['route' => 'admin.users.index', 'label' => 'Kelola User', 'icon' => 'admin_panel_settings'];
-        }
+        $toolGroupLabel = $isAdmin ? 'MANAJEMEN WEBSITE' : 'AKADEMIK';
 
         $themeColors = $this->getThemeColors();
 
         $view->with([
             'navItems' => $navItems,
             'toolItems' => $toolItems,
+            'supportItems' => $supportItems,
+            'toolGroupLabel' => $toolGroupLabel,
             'themeColors' => $themeColors,
         ]);
     }
