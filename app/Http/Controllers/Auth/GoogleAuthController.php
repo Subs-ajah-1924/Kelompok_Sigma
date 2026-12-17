@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as SocialiteUser;
@@ -95,10 +94,9 @@ class GoogleAuthController extends Controller
             ])->save();
         }
 
-        Auth::login($user, remember: true);
-        $request->session()->regenerate();
+        $request->session()->put('google_auth_user_id', $user->id);
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->route('auth.google.password');
     }
 
     private function isConfigured(): bool
