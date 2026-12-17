@@ -34,7 +34,10 @@ class GooglePasswordController extends Controller
         ]);
 
         $user = User::findOrFail($userId);
-        $user->forceFill(['password' => Hash::make($validated['password'])])->save();
+        $user->forceFill([
+            'password' => Hash::make($validated['password']),
+            'last_login_at' => now(),
+        ])->save();
 
         $request->session()->forget('google_auth_user_id');
         Auth::login($user, remember: true);
