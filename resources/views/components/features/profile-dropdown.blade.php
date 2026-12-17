@@ -7,11 +7,11 @@
         type="button"
         @click="profileOpen = !profileOpen"
         :aria-expanded="profileOpen.toString()"
-        class="inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3 transition hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2.5 sm:pr-4"
+        class="inline-flex h-10 w-10 min-w-0 cursor-pointer items-center justify-center rounded-full border border-outline-variant bg-surface-container-low p-1 transition hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-auto lg:w-auto lg:justify-start lg:gap-2.5 lg:py-1 lg:pl-1 lg:pr-4"
         aria-label="Menu profil"
         aria-haspopup="true"
         aria-controls="profile-dropdown">
-        <x-ui.avatar :user="$user" size="sm" class="aspect-square shrink-0 overflow-hidden rounded-full" />
+        <x-ui.avatar :user="$user" size="sm" class="h-8 w-8 shrink-0 overflow-hidden rounded-full object-cover" />
         <span class="hidden max-w-28 truncate font-label-md text-label-md font-semibold text-on-surface lg:inline">{{ $user->name }}</span>
     </button>
 

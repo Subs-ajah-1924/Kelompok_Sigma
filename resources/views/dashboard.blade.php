@@ -71,15 +71,15 @@
                     ] as $card)
                         <article class="{{ $card['mobile_order'] }} flex aspect-square min-w-0 h-full flex-col justify-between gap-2 rounded-none border p-3 {{ $card['mobile_styles'] }} sm:aspect-auto sm:gap-5 sm:rounded-2xl sm:p-5 {{ $card['desktop_styles'] }}">
                             <div class="flex items-center justify-between gap-3">
-                                <h2 class="min-w-0 font-label-sm text-label-sm font-semibold sm:font-title-md sm:text-title-md">
+                                <h2 class="min-w-0 font-label-sm text-label-sm font-semibold text-slate-900 dark:text-slate-100 sm:font-title-md sm:text-title-md">
                                     <span class="sm:hidden">{{ $card['short_label'] }}</span>
                                     <span class="hidden sm:inline">{{ $card['label'] }}</span>
                                 </h2>
                                 <span class="material-symbols-outlined {{ $card['icon_styles'] }}" aria-hidden="true">{{ $card['icon'] }}</span>
                             </div>
                             <div class="flex items-end justify-between gap-3">
-                                <span class="text-2xl font-bold tabular-nums sm:font-display-lg sm:text-display-lg">{{ $card['value'] }}</span>
-                                <span class="hidden pb-1 text-right font-label-sm text-label-sm opacity-80 sm:block">{{ $card['hint'] }}</span>
+                                <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100 sm:font-display-lg sm:text-display-lg">{{ $card['value'] }}</span>
+                                <span class="hidden pb-1 text-right font-label-sm text-label-sm text-slate-700 opacity-80 sm:block dark:text-slate-200">{{ $card['hint'] }}</span>
                             </div>
                         </article>
                     @endforeach
@@ -133,8 +133,8 @@
                                     class="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-outline-variant/70 bg-surface-container-low p-4 transition hover:border-primary/50 hover:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/40">
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-container/70 px-2.5 py-1 font-label-sm text-label-sm font-medium text-on-primary-container">
-                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                                            <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-container/70 px-2.5 py-1 font-label-sm text-label-sm font-medium text-white">
+                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white" aria-hidden="true"></span>
                                                 <span class="truncate">{{ $task->course->name ?? 'Tanpa mata kuliah' }}</span>
                                             </span>
                                             <span class="shrink-0 rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold {{ $statusStyles }}">{{ $task->status->label() }}</span>
