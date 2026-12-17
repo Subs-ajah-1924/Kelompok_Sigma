@@ -133,8 +133,8 @@
                                     class="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-outline-variant/70 bg-surface-container-low p-4 transition hover:border-primary/50 hover:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/40">
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-container/70 px-2.5 py-1 font-label-sm text-label-sm font-medium text-primary">
-                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                                            <span class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-container/70 px-2.5 py-1 font-label-sm text-label-sm font-medium text-white">
+                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white" aria-hidden="true"></span>
                                                 <span class="truncate">{{ $task->course->name ?? 'Tanpa mata kuliah' }}</span>
                                             </span>
                                             <span class="shrink-0 rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold {{ $statusStyles }}">{{ $task->status->label() }}</span>
