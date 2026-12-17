@@ -11,11 +11,23 @@ class NotificationController extends Controller
     public function index(): View
     {
         if (auth()->user()->is_admin) {
+            SupportTicket::where('status', 'baru')
+                ->whereNull('admin_read_at')
+                ->update(['admin_read_at' => now()]);
+
             return view('notifications.index', [
                 'adminTickets' => SupportTicket::with('user')->latest()->paginate(20),
                 'isAdmin' => true,
             ]);
         }
+
+        auth()->user()->tasks()
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+        auth()->user()->supportTickets()
+            ->whereNotNull('admin_reply')
+            ->whereNull('user_read_at')
+            ->update(['user_read_at' => now()]);
 
         $now = now();
 
