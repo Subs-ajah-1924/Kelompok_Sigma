@@ -6,7 +6,7 @@
         : auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count() + auth()->user()->supportTickets()->whereNotNull('admin_reply')->whereNull('user_read_at')->count();
 @endphp
 
-<div class="lg:hidden fixed top-0 inset-x-0 z-mobile-header bg-surface-container-lowest border-b border-outline-variant/50 flex items-center justify-between px-4 h-header">
+<div class="lg:hidden fixed top-0 inset-x-0 z-mobile-header bg-surface-container-lowest border-b border-outline-variant/50 grid grid-cols-[auto_1fr_auto] items-center px-4 h-header">
     <button
         @click="mobile.sidebarOpen = true"
         class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors"
@@ -15,12 +15,17 @@
         aria-controls="mobile-sidebar">
         <x-ui.icon name="menu" size="21" />
     </button>
-    <a href="{{ route('dashboard') }}" class="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 font-headline-sm text-headline-sm font-bold text-primary">
+    <a href="{{ route('dashboard') }}" class="col-start-2 justify-self-center flex items-center gap-2 font-headline-sm text-headline-sm font-bold text-primary">
         <x-ui.brand-mark class="w-7 h-7 rounded-md" />
         <span>TasKuy</span>
     </a>
-    <div class="ml-auto flex items-center gap-2">
-        <div class="relative z-dropdown"><x-features.notification-dropdown /></div>
+    <div class="col-start-3 flex items-center gap-2 justify-self-end">
+        <a href="{{ route('notifications.index') }}" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            @if ($unreadNotificationCount > 0)
+                <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-error" aria-hidden="true"></span>
+            @endif
+        </a>
         <div class="relative z-dropdown"><x-features.profile-dropdown /></div>
     </div>
 </div>
