@@ -11,7 +11,7 @@
         aria-label="Menu profil"
         aria-haspopup="true"
         aria-controls="profile-dropdown">
-        <x-ui.avatar :user="$user" size="sm" class="shrink-0" />
+        <x-ui.avatar :user="$user" size="sm" class="aspect-square shrink-0 overflow-hidden rounded-full" />
         <span class="hidden max-w-28 truncate font-label-md text-label-md font-semibold text-on-surface lg:inline">{{ $user->name }}</span>
     </button>
 
