@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SupportTicket;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -11,7 +12,7 @@ class NotificationController extends Controller
     {
         if (auth()->user()->is_admin) {
             return view('notifications.index', [
-                'adminTickets' => \App\Models\SupportTicket::with('user')->latest()->paginate(20),
+                'adminTickets' => SupportTicket::with('user')->latest()->paginate(20),
                 'isAdmin' => true,
             ]);
         }

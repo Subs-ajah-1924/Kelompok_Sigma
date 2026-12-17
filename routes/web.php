@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/faq', [ContentController::class, 'faq'])->name('faq.index');
     Route::get('/support', [SupportController::class, 'index'])->name('support.index');
+    Route::post('/support/read', [SupportController::class, 'markRepliesRead'])->name('support.read');
     Route::post('/support', [SupportController::class, 'store'])->name('support.store');
     Route::get('/notifications', [NotificationController::class, 'index'])
         ->name('notifications.index');

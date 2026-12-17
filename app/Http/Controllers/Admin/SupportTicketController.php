@@ -24,7 +24,11 @@ class SupportTicketController extends Controller
 
     public function update(Request $request, SupportTicket $supportTicket): RedirectResponse
     {
-        $supportTicket->update($request->validate(['status' => ['required', 'in:baru,diproses,selesai'], 'admin_reply' => ['nullable', 'string', 'max:5000']]));
+        $data = $request->validate(['status' => ['required', 'in:baru,diproses,selesai'], 'admin_reply' => ['nullable', 'string', 'max:5000']]);
+        if (filled($data['admin_reply'] ?? null) && $data['admin_reply'] !== $supportTicket->admin_reply) {
+            $data['user_read_at'] = null;
+        }
+        $supportTicket->update($data);
 
         return back()->with('success', 'Laporan berhasil diperbarui.');
     }

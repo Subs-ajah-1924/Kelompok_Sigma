@@ -2,8 +2,8 @@
 
 @php
     $unreadNotificationCount = auth()->user()->is_admin
-        ? \App\Models\SupportTicket::where('status', 'baru')->count()
-        : auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count();
+        ? \App\Models\SupportTicket::where('status', 'baru')->whereNull('admin_read_at')->count()
+        : auth()->user()->tasks()->where('status', '!=', 'done')->where('is_read', false)->count() + auth()->user()->supportTickets()->whereNotNull('admin_reply')->whereNull('user_read_at')->count();
 @endphp
 
 <div class="lg:hidden fixed top-0 inset-x-0 z-mobile-header bg-surface-container-lowest border-b border-outline-variant/50 flex items-center justify-between px-4 h-header">
@@ -20,15 +20,8 @@
         <span>TasKuy</span>
     </a>
     <div class="ml-auto flex items-center gap-2">
-        <a href="{{ route('notifications.index') }}" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary" aria-label="Notifikasi{{ $unreadNotificationCount > 0 ? ', '.$unreadNotificationCount.' belum dibaca' : '' }}">
-            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
-            @if ($unreadNotificationCount > 0)
-                <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-error" aria-hidden="true"></span>
-            @endif
-        </a>
-        <a href="{{ route('profile.edit') }}" class="inline-flex rounded-full transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/40" aria-label="Buka profil {{ auth()->user()->name }}">
-            <x-ui.avatar :user="auth()->user()" size="sm" class="ring-2 ring-primary/20" />
-        </a>
+        <div class="relative z-dropdown"><x-features.notification-dropdown /></div>
+        <div class="relative z-dropdown"><x-features.profile-dropdown /></div>
     </div>
 </div>
 

@@ -20,6 +20,13 @@ class SupportController extends Controller
         ]);
     }
 
+    public function markRepliesRead(Request $request): RedirectResponse
+    {
+        $request->user()->supportTickets()->whereNotNull('admin_reply')->whereNull('user_read_at')->update(['user_read_at' => now()]);
+
+        return back();
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
