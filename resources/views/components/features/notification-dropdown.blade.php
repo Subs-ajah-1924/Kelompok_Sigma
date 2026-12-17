@@ -27,7 +27,7 @@
         x-show="open" 
         @click.away="open = false" 
         id="notifications-dropdown"
-        class="absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-2xl shadow-xl border border-surface-container-high z-dropdown p-4 max-h-[380px] overflow-y-auto" 
+        class="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1rem))] max-w-[calc(100vw-1rem)] rounded-2xl border border-surface-container-high bg-surface-container-lowest p-3 shadow-xl z-dropdown max-h-[300px] overflow-y-auto lg:w-80 lg:max-h-[380px] lg:p-4" 
         style="display:none;"
         role="menu"
         aria-label="Notifications menu">
@@ -65,7 +65,7 @@
         @if(($isAdmin && $newSupportTickets->isNotEmpty()) || (!$isAdmin && $unreadReplies->isNotEmpty()))
             <form method="POST" action="{{ $isAdmin ? route('admin.support.read') : route('support.read') }}" class="mt-3">
                 @csrf
-                <button type="submit" class="w-full rounded-xl bg-primary-container/10 px-3 py-2 text-sm font-semibold text-primary transition hover:bg-primary-container/20">{{ $isAdmin ? 'Tandai telah dibaca' : 'Tandai balasan telah dibaca' }}</button>
+                <button type="submit" class="w-full rounded-xl bg-primary-container/10 px-2.5 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary-container/20 lg:px-3 lg:py-2 lg:text-sm">{{ $isAdmin ? 'Tandai telah dibaca' : 'Tandai balasan telah dibaca' }}</button>
             </form>
         @endif
         <div class="mt-3 pt-2.5 border-t border-surface-container-high">
