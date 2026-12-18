@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -31,23 +32,19 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'password' => Hash::make($request->password ?: Str::password(32)),
         ]);
 
-        $user->forceFill([
-            'is_verified' => true,
-            'email_verified_at' => $user->email_verified_at ?? now(),
-            'last_login_at' => now(),
-        ])->save();
-        auth()->login($user);
-        $request->session()->regenerate();
+        OtpController::sendOtp($user);
+        $request->session()->put('otp_user_id', $user->id);
+        $request->session()->put('otp_attempts', 0);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('otp.show')->with('success', 'Kode OTP telah dikirim ke email kamu.');
     }
 }

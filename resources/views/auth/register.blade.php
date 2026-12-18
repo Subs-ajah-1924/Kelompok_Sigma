@@ -26,13 +26,6 @@
             <x-text-input id="email" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="nama@email.com" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
-        @foreach ([['password', 'Password', 'Buat password', 'new-password'], ['password_confirmation', 'Konfirmasi Password', 'Ulangi password', 'new-password']] as [$id, $label, $placeholder, $autocomplete])
-            <div>
-                <x-input-label for="{{ $id }}" value="{{ $label }}" class="mb-2 text-sm font-semibold text-slate-700" />
-                <div class="relative"><x-text-input id="{{ $id }}" class="block h-12 w-full rounded-xl border-slate-200 bg-white px-4 pr-12 text-sm shadow-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500" type="password" name="{{ $id }}" required autocomplete="{{ $autocomplete }}" placeholder="{{ $placeholder }}" /><button type="button" data-password-toggle="{{ $id }}" data-password-icon="eye-icon-{{ $id }}" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-cyan-600" aria-label="Tampilkan password"><span id="eye-icon-{{ $id }}" class="material-symbols-outlined text-[20px]">visibility</span></button></div>
-                <x-input-error :messages="$errors->get('{{ $id }}')" class="mt-2" />
-            </div>
-        @endforeach
         <label for="terms" class="flex cursor-pointer items-start gap-2 text-sm text-slate-500"><input id="terms" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-slate-300 text-cyan-600 shadow-none focus:ring-cyan-500"><span>Saya menyetujui syarat dan ketentuan TasKuy.</span></label>
         <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-cyan-500 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2">Daftar Sekarang <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span></button>
     </form>

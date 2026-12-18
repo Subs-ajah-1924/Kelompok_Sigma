@@ -81,7 +81,7 @@ class GoogleAuthTest extends TestCase
 
         $response = $this->get(route('auth.google.callback'));
 
-        $response->assertRedirect(route('auth.google.password'));
+        $response->assertRedirect(route('otp.show'));
         $this->assertGuest();
 
         $user = User::where('email', 'budi.santoso@gmail.com')->first();

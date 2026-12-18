@@ -97,9 +97,11 @@ class GoogleAuthController extends Controller
         }
 
         if ($requiresPasswordSetup) {
-            $request->session()->put('google_auth_user_id', $user->id);
+            OtpController::sendOtp($user);
+            $request->session()->put('otp_user_id', $user->id);
+            $request->session()->put('otp_attempts', 0);
 
-            return redirect()->route('auth.google.password');
+            return redirect()->route('otp.show')->with('success', 'Kode OTP telah dikirim ke email kamu.');
         }
 
         Auth::login($user, remember: true);
