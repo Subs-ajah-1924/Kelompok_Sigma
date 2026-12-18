@@ -2,6 +2,9 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('app:clean-expired-announcements')->hourly();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
