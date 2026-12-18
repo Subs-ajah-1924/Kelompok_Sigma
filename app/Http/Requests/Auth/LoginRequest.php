@@ -26,11 +26,17 @@ class LoginRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        $values = [];
+
         if (is_string($this->input('email'))) {
-            $this->merge([
-                'email' => Str::lower(trim($this->input('email'))),
-            ]);
+            $values['email'] = Str::lower(trim($this->input('email')));
         }
+
+        if (is_string($this->input('captcha'))) {
+            $values['captcha'] = Str::upper(trim($this->input('captcha')));
+        }
+
+        $this->merge($values);
     }
 
     /**
@@ -43,6 +49,7 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'captcha' => ['required', 'string', 'size:5', 'in:'.strtoupper((string) $this->session()->get('login_captcha'))],
         ];
     }
 

@@ -48,6 +48,16 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+        <div>
+            <x-input-label for="captcha" value="Kode keamanan" class="mb-2 text-sm font-semibold text-slate-700" />
+            <div class="flex items-center gap-3">
+                <img id="login-captcha" src="{{ route('login.captcha') }}" alt="Kode CAPTCHA" class="h-14 w-[180px] rounded-xl border border-slate-200 bg-slate-100">
+                <button type="button" onclick="document.getElementById('login-captcha').src='{{ route('login.captcha') }}?t='+Date.now()" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50" aria-label="Muat ulang CAPTCHA">↻</button>
+            </div>
+            <x-text-input id="captcha" class="mt-3 block h-12 w-full rounded-xl border-slate-200 bg-white px-4 text-sm uppercase tracking-[0.3em]" type="text" name="captcha" required maxlength="5" autocomplete="off" placeholder="Masukkan kode pada gambar" />
+            <x-input-error :messages="$errors->get('captcha')" class="mt-2" />
+        </div>
+
         <label for="remember_me" class="flex cursor-pointer items-center gap-2 text-sm text-slate-500">
             <input id="remember_me" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-cyan-600 shadow-none focus:ring-cyan-500" name="remember">
             <span>Remember Me</span>
