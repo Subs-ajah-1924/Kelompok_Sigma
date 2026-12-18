@@ -25,16 +25,17 @@ class CleanExpiredAnnouncements extends Command
             $announcement->delete();
         }
 
-        $tickets = SupportTicket::where('created_at', '<=', now()->subDay())
-            ->whereNotNull('attachment_path')
-            ->get();
+        $tickets = SupportTicket::where('created_at', '<=', now()->subDay())->get();
 
         foreach ($tickets as $ticket) {
-            Storage::disk('public')->delete($ticket->attachment_path);
-            $ticket->update(['attachment_path' => null]);
+            if ($ticket->attachment_path) {
+                Storage::disk('public')->delete($ticket->attachment_path);
+            }
+
+            $ticket->delete();
         }
 
-        $this->info("Cleaned {$announcements->count()} expired announcement(s) and {$tickets->count()} support attachment(s).");
+        $this->info("Cleaned {$announcements->count()} expired announcement(s) and {$tickets->count()} support ticket(s).");
 
         return self::SUCCESS;
     }
