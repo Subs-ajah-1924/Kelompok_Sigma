@@ -74,6 +74,14 @@ class GoogleAuthController extends Controller
         }
 
         if ($user && (! $user->is_verified || filled($user->otp_code))) {
+            if ($intent === 'register' && $user->google_id === $googleId) {
+                OtpController::sendOtp($user);
+                $request->session()->put('otp_user_id', $user->id);
+                $request->session()->put('otp_attempts', 0);
+
+                return redirect()->route('otp.show')->with('success', 'Kode OTP baru telah dikirim ke email kamu.');
+            }
+
             return redirect()->route('login')->withErrors([
                 'email' => 'Akun Google ini belum terdaftar sepenuhnya. Selesaikan verifikasi OTP dan pembuatan password terlebih dahulu.',
             ]);
