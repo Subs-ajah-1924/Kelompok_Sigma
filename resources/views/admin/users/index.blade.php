@@ -94,7 +94,7 @@
                                     @if ($user->is_admin)
                                         <span class="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-700">Admin</span>
                                     @endif
-                                    <span class="rounded-full px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide {{ $user->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700' }}">{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</span>
+                                    <span class="rounded-full px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide {{ ! $user->is_verified ? 'bg-amber-100 text-amber-700' : ($user->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700') }}">{{ ! $user->is_verified ? 'Belum Verifikasi' : ($user->is_active ? 'Aktif' : 'Nonaktif') }}</span>
                                 </div>
                                 <p class="mt-1 truncate text-sm text-on-surface-variant">{{ $user->email }}</p>
                                 <p class="mt-1 flex items-center gap-1.5 text-xs text-outline"><span class="material-symbols-outlined text-[15px]">schedule</span> Login terakhir: {{ $user->last_login_at?->format('d M Y, H:i') ?? 'Belum pernah login' }}</p>
