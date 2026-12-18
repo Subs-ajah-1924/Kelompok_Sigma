@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Announcement extends Model
 {
-    protected $fillable = ['title', 'body', 'recipient_mode'];
+    protected $fillable = ['title', 'body', 'recipient_mode', 'attachment_path', 'attachment_name'];
 
     public function recipients(): BelongsToMany
     {
