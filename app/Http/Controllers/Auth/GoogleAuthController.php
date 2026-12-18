@@ -16,13 +16,15 @@ class GoogleAuthController extends Controller
     /**
      * Redirect the user to Google's OAuth authentication screen.
      */
-    public function redirect(): RedirectResponse
+    public function redirect(Request $request): RedirectResponse
     {
         if (! $this->isConfigured()) {
             return redirect()->route('login')->withErrors([
                 'email' => 'Login dengan Google belum dikonfigurasi.',
             ]);
         }
+
+        $request->session()->put('google_auth_intent', $request->query('intent', 'login'));
 
         return Socialite::driver('google')->redirect();
     }
@@ -62,7 +64,20 @@ class GoogleAuthController extends Controller
 
         $user = User::where('google_id', $googleId)->first()
             ?? User::where('email', $email)->first();
+        $intent = $request->session()->pull('google_auth_intent', 'login');
         $requiresPasswordSetup = $user === null;
+
+        if ($requiresPasswordSetup && $intent !== 'register') {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun Google belum terdaftar. Silakan daftar terlebih dahulu.',
+            ]);
+        }
+
+        if ($user && (! $user->is_verified || filled($user->otp_code))) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun Google ini belum terdaftar sepenuhnya. Selesaikan verifikasi OTP dan pembuatan password terlebih dahulu.',
+            ]);
+        }
 
         if ($user) {
             $updates = [
@@ -88,7 +103,7 @@ class GoogleAuthController extends Controller
                 'google_id' => $googleId,
                 'password' => Str::password(32),
                 'avatar' => $avatarUrl,
-                'is_verified' => true,
+                'is_verified' => false,
             ]);
 
             $user->forceFill([

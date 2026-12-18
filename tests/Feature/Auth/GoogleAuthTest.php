@@ -78,6 +78,7 @@ class GoogleAuthTest extends TestCase
         $socialiteUser->user = ['email_verified' => true];
 
         $this->mockSocialiteUser($socialiteUser);
+        $this->withSession(['google_auth_intent' => 'register']);
 
         $response = $this->get(route('auth.google.callback'));
 
@@ -89,8 +90,26 @@ class GoogleAuthTest extends TestCase
         $this->assertSame('google-uid-123', $user->google_id);
         $this->assertSame('Budi Santoso', $user->name);
         $this->assertSame('https://lh3.googleusercontent.com/a/avatar123', $user->avatar);
-        $this->assertTrue($user->is_verified);
+        $this->assertFalse($user->is_verified);
         $this->assertNotNull($user->email_verified_at);
+    }
+
+    public function test_google_callback_rejects_google_account_with_incomplete_registration(): void
+    {
+        $this->configureGoogleCredentials();
+        $user = User::factory()->create(['email' => 'pending@gmail.com', 'is_verified' => false]);
+
+        $socialiteUser = new SocialiteUser;
+        $socialiteUser->id = 'pending-google-id';
+        $socialiteUser->email = $user->email;
+        $socialiteUser->user = ['email_verified' => true];
+        $this->mockSocialiteUser($socialiteUser);
+
+        $response = $this->get(route('auth.google.callback'));
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
     }
 
     public function test_google_callback_links_existing_user_by_email_and_verifies_them(): void
@@ -101,6 +120,7 @@ class GoogleAuthTest extends TestCase
             'email' => 'existing@gmail.com',
             'google_id' => null,
             'avatar' => null,
+            'is_verified' => true,
         ]);
 
         $socialiteUser = new SocialiteUser;
