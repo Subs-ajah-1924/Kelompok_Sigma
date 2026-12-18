@@ -10,6 +10,12 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withSession(['login_captcha' => 'ABCDE']);
+    }
+
     public function test_login_screen_can_be_rendered(): void
     {
         $response = $this->get('/login');
@@ -24,6 +30,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'password',
+            'captcha' => 'ABCDE',
         ]);
 
         $this->assertAuthenticated();
@@ -37,6 +44,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
+            'captcha' => 'ABCDE',
         ]);
 
         $this->assertGuest();
@@ -49,11 +57,13 @@ class AuthenticationTest extends TestCase
         $wrongPassword = $this->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
+            'captcha' => 'ABCDE',
         ]);
 
         $unknownEmail = $this->post('/login', [
             'email' => 'tidak-terdaftar@example.com',
             'password' => 'wrong-password',
+            'captcha' => 'ABCDE',
         ]);
 
         $wrongPassword->assertSessionHasErrors(['email' => 'Email atau password salah.']);
@@ -67,12 +77,14 @@ class AuthenticationTest extends TestCase
             $this->post('/login', [
                 'email' => 'tidak-terdaftar@example.com',
                 'password' => 'wrong-password',
+                'captcha' => 'ABCDE',
             ])->assertSessionHasErrors(['email' => 'Email atau password salah.']);
         }
 
         $response = $this->post('/login', [
             'email' => 'tidak-terdaftar@example.com',
             'password' => 'wrong-password',
+            'captcha' => 'ABCDE',
         ]);
 
         $response->assertSessionHasErrors('email');
@@ -99,6 +111,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'password',
+            'captcha' => 'ABCDE',
         ]);
 
         $response->assertSessionHasErrors('email');
@@ -115,6 +128,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => '  Mahasiswa@Example.COM  ',
             'password' => 'password',
+            'captcha' => 'ABCDE',
         ]);
 
         $this->assertAuthenticatedAs($user);

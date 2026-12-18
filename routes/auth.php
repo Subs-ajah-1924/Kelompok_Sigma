@@ -24,6 +24,9 @@ Route::middleware('guest')->group(function () {
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
+    Route::get('login/captcha', [AuthenticatedSessionController::class, 'captcha'])
+        ->name('login.captcha');
+
     Route::get('auth/google/redirect', [GoogleAuthController::class, 'redirect'])
         ->name('auth.google.redirect');
 
