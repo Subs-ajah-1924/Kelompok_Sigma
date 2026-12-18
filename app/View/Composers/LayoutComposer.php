@@ -25,6 +25,7 @@ class LayoutComposer
             ['route' => 'admin.users.index', 'label' => 'Kelola User', 'icon' => 'admin_panel_settings'],
             ['route' => 'admin.activity', 'label' => 'Aktivitas Pengguna', 'icon' => 'manage_search'],
             ['route' => 'admin.content', 'label' => 'Konten Website', 'icon' => 'article'],
+            ['route' => 'admin.announcements.create', 'label' => 'Pengumuman Email', 'icon' => 'campaign'],
             ['route' => 'admin.logs', 'label' => 'Log Aktivitas', 'icon' => 'history'],
             ['route' => 'admin.security', 'label' => 'Keamanan', 'icon' => 'security'],
             ['route' => 'admin.support.index', 'label' => 'Laporan Bantuan', 'icon' => 'support_agent'],
