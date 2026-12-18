@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ManagementController;
 use App\Http\Controllers\Admin\SupportTicketController as AdminSupportTicketController;
@@ -32,6 +33,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/support/read', [AdminSupportTicketController::class, 'markRead'])->name('support.read');
     Route::patch('/support/{supportTicket}', [AdminSupportTicketController::class, 'update'])->name('support.update');
     Route::get('/activity', [ManagementController::class, 'activity'])->name('activity');
+    Route::get('/announcements/create', [AnnouncementController::class, 'create'])->name('announcements.create');
+    Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
     Route::get('/content', [ManagementController::class, 'content'])->name('content');
     Route::post('/content/faqs', [ManagementController::class, 'storeFaq'])->name('content.faqs.store');
     Route::get('/logs', [ManagementController::class, 'logs'])->name('logs');
