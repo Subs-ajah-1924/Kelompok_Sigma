@@ -26,8 +26,9 @@ class OtpTest extends TestCase
         $response = $this->withSession(['otp_user_id' => $user->id])
             ->post(route('otp.verify'), ['otp' => $otp]);
 
-        $response->assertRedirect(route('dashboard'));
-        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('auth.google.password'));
+        $this->assertGuest();
+        $this->assertSame($user->id, session('password_setup_user_id'));
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
             'is_verified' => true,

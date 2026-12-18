@@ -48,11 +48,10 @@ class OtpController extends Controller
             'otp_expires_at' => null,
         ]);
 
-        auth()->login($user);
-        $request->session()->regenerate();
         $request->session()->forget(['otp_user_id', 'otp_attempts']);
+        $request->session()->put('password_setup_user_id', $user->id);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('auth.google.password');
     }
 
     public function resend(Request $request)
@@ -80,8 +79,18 @@ class OtpController extends Controller
             'otp_expires_at' => Carbon::now()->addMinutes(10),
         ]);
 
-        Mail::raw("Kode verifikasi Anda adalah: $otp. Kode ini berlaku selama 10 menit.", function ($message) use ($user) {
-            $message->to($user->email)->subject('Verifikasi Akun TasKuy');
+        $message = "Halo {$user->name},\n\n"
+            ."Selamat datang di TasKuy! Gunakan kode OTP berikut untuk melanjutkan proses pendaftaran dan memverifikasi email kamu:\n\n"
+            ."━━━━━━━━━━━━━━━━\n"
+            ."        {$otp}\n"
+            ."━━━━━━━━━━━━━━━━\n\n"
+            ."Kode ini berlaku selama 10 menit. Demi keamanan akun, jangan bagikan kode ini kepada siapa pun.\n\n"
+            ."Jika kamu tidak merasa melakukan pendaftaran di TasKuy, abaikan email ini.\n\n"
+            ."Salam,\n"
+            .'Tim TasKuy';
+
+        Mail::raw($message, function ($mail) use ($user) {
+            $mail->to($user->email)->subject('Kode Verifikasi Pendaftaran TasKuy');
         });
     }
 }

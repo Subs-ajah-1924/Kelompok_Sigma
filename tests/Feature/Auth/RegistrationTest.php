@@ -27,8 +27,9 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $response->assertRedirect(route('dashboard'));
-        $this->assertAuthenticated();
+        $response->assertRedirect(route('otp.show'));
+        $this->assertGuest();
+        $response->assertSessionHas('otp_user_id');
         $this->assertDatabaseHas('users', [
             'name' => 'Test User',
             'email' => 'test@example.com',

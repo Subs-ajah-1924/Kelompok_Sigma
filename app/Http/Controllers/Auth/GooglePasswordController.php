@@ -14,7 +14,7 @@ class GooglePasswordController extends Controller
 {
     public function create(Request $request): View|RedirectResponse
     {
-        if (! $request->session()->has('google_auth_user_id')) {
+        if (! $request->session()->has('password_setup_user_id')) {
             return redirect()->route('login');
         }
 
@@ -23,7 +23,7 @@ class GooglePasswordController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $userId = $request->session()->get('google_auth_user_id');
+        $userId = $request->session()->get('password_setup_user_id');
 
         if (! $userId) {
             return redirect()->route('login');
@@ -39,7 +39,7 @@ class GooglePasswordController extends Controller
             'last_login_at' => now(),
         ])->save();
 
-        $request->session()->forget('google_auth_user_id');
+        $request->session()->forget('password_setup_user_id');
         Auth::login($user, remember: true);
         $request->session()->regenerate();
 
