@@ -94,6 +94,29 @@ class GoogleAuthTest extends TestCase
         $this->assertNotNull($user->email_verified_at);
     }
 
+    public function test_google_callback_resends_otp_for_pending_account_from_registration(): void
+    {
+        $this->configureGoogleCredentials();
+        $user = User::factory()->create([
+            'email' => 'pending-register@gmail.com',
+            'google_id' => 'pending-register-google-id',
+            'is_verified' => false,
+            'otp_code' => null,
+        ]);
+
+        $socialiteUser = new SocialiteUser;
+        $socialiteUser->id = $user->google_id;
+        $socialiteUser->email = $user->email;
+        $socialiteUser->user = ['email_verified' => true];
+        $this->mockSocialiteUser($socialiteUser);
+        $this->withSession(['google_auth_intent' => 'register']);
+
+        $response = $this->get(route('auth.google.callback'));
+
+        $response->assertRedirect(route('otp.show'));
+        $this->assertSame($user->id, session('otp_user_id'));
+    }
+
     public function test_google_callback_rejects_google_account_with_incomplete_registration(): void
     {
         $this->configureGoogleCredentials();
