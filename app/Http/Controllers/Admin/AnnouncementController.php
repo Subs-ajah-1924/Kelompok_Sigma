@@ -25,6 +25,7 @@ class AnnouncementController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string', 'max:10000'],
+            'attachment' => ['nullable', 'file', 'max:10240', 'mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,zip'],
             'recipient_mode' => ['required', 'in:all,selected'],
             'user_ids' => ['required_if:recipient_mode,selected', 'array', 'min:1'],
             'user_ids.*' => ['integer', 'exists:users,id'],
@@ -36,10 +37,15 @@ class AnnouncementController extends Controller
 
         abort_if($users->isEmpty(), 422, 'Tidak ada pengguna aktif yang dipilih.');
 
+        $attachment = $request->file('attachment');
+        $attachmentPath = $attachment?->store('announcements', 'public');
+
         $announcement = Announcement::create([
             'title' => $data['title'],
             'body' => $data['body'],
             'recipient_mode' => $data['recipient_mode'],
+            'attachment_path' => $attachmentPath,
+            'attachment_name' => $attachment?->getClientOriginalName(),
         ]);
         $announcement->recipients()->sync($users->modelKeys());
 
